@@ -1,0 +1,99 @@
+{{ $site := .Context.Site }}
+{{ $posts := where $site.RegularPages "Type" "in" $site.Params.mainSections }}
+{{ $posts = where $posts "Params.hidden" "!=" true }}
+{{ $counts := newScratch }}
+{{ $peak := 1 }}
+{{ range $posts.GroupByLastmod "2006-01" }}
+    {{ $counts.Set .Key (len .Pages) }}
+    {{ $peak = math.Max $peak (len .Pages) }}
+{{ end }}
+{{ range first 1 (where $site.Pages "Layout" "archives") }}
+{{ $url := .RelPermalink }}
+<section class="widget archives monthly-archive">
+    <div class="widget-icon">{{ partial "helper/icon" "infinity" }}</div>
+    <h2 class="widget-title section-title">{{ T "widget.archives.title" }}</h2>
+    <div class="widget-archive--list">
+        {{ range $posts.GroupByLastmod "2006" }}
+        {{ $year := .Key }}
+        <div class="archives-year">
+            <a href="{{ $url }}#{{ $year }}">
+                <span class="year">{{ $year }}</span>
+                <span class="count">{{ len .Pages }}</span>
+                <span class="archive-arrow" aria-hidden="true"></span>
+            </a>
+            <div class="month-panel">
+                <div class="month-clip">
+                    <div class="month-grid">
+                        {{ range seq 12 }}
+                            {{ $n := $counts.Get (printf "%s-%02d" $year .) }}
+                            {{ if $n }}
+                                {{ $label := printf "%s 年 %02d 月 · %d 篇" $year . $n }}
+                                <span class="month-cell" tabindex="0" role="img" aria-label="{{ $label }}"
+                                      style="--heat: {{ printf "%.4f" (add 0.2 (mul 0.8 (div (float $n) $peak))) }}"></span>
+                            {{ else }}
+                                <span class="month-cell" aria-hidden="true"></span>
+                            {{ end }}
+                        {{ end }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
+<style>
+.monthly-archive .archive-arrow {
+    align-self: center;
+    width: 7px;
+    height: 7px;
+    margin-left: 12px;
+    border: solid var(--card-text-color-tertiary);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    transition: transform .24s ease;
+}
+.monthly-archive .month-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .26s ease;
+}
+.monthly-archive .month-clip { overflow: hidden; min-height: 0; }
+.monthly-archive .archives-year:is(:hover, :focus-within) .archive-arrow { transform: rotate(135deg); }
+.monthly-archive .archives-year:is(:hover, :focus-within) .month-panel { grid-template-rows: 1fr; }
+.monthly-archive .month-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px;
+    padding: 3px 8% 36px;
+}
+.monthly-archive .month-cell {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    background: var(--card-separator-color);
+}
+.monthly-archive [aria-label].month-cell {
+    background: rgba(0, 139, 248, var(--heat));
+    cursor: help;
+}
+.monthly-archive .month-cell[aria-label]:is(:hover, :focus-visible) {
+    outline: 2px solid #008bf8;
+    outline-offset: 1px;
+}
+.monthly-archive .month-cell[aria-label]:is(:hover, :focus-visible)::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 1.2rem;
+    line-height: 20px;
+    color: var(--card-text-color-main);
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .monthly-archive :is(.archive-arrow, .month-panel) { transition: none; }
+}
+</style>

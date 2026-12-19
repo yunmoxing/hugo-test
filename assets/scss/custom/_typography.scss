@@ -1,0 +1,139 @@
+// 霞鹜文楷 1.530：先加载页面需要的字形，新增内容用常用汉字库和系统字体兜底。
+@import "wenkai-faces";
+
+:root {
+  --base-font-family: "LXGW WenKai", "WenKai Han", "KaiTi", "STKaiti", var(--zh-font-family), sans-serif;
+  --article-font-family: var(--base-font-family);
+  --code-font-family: "LXGW WenKai Mono", "Cascadia Mono", Consolas, "LXGW WenKai", "WenKai Han", monospace;
+  --article-font-size: 1.7rem;
+  --article-line-height: 1.8;
+  --code-block-size: 1.6rem;
+  --code-inline-size: 1.7rem;
+  --menu-text-size: 1.5rem;
+
+  @include respond(md) {
+    --article-font-size: 1.8rem;
+    --code-block-size: 1.8rem;
+    --code-inline-size: 1.8rem;
+  }
+
+  @include respond(xl) {
+    --menu-text-size: 1.6rem;
+  }
+}
+
+// 不用全局 * 覆盖图标、数学公式、表情和代码内部的高亮元素。
+body {
+  font-synthesis-weight: none;
+}
+
+.left-sidebar {
+  @media (min-width: 768px) and (max-width: 1023px) {
+    --menu-icon-separation: 1.5rem;
+  }
+}
+
+.article-time .article-meta-item time {
+  font-size: 1.4rem;
+}
+
+@media (max-width: 767px) {
+  body.template-home .article-list article .article-category--inline a {
+    line-height: 1.8;
+    font-size: 1.4rem;
+  }
+}
+
+[data-scheme="light"] .article-content {
+  --code-text-color: #454851;
+}
+
+.article-title,
+.article-content strong,
+.article-content b,
+.article-content th {
+  font-weight: 500;
+}
+
+.article-title-wrapper .article-title {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.article-list .article-title-wrapper .article-title {
+  font-size: 2.2rem;
+  @include respond(xl) { font-size: 2.6rem; }
+}
+
+.article-page .main-article .article-title-wrapper .article-title {
+  font-size: 2.6rem;
+  @include respond(md) { font-size: 3rem; }
+}
+
+.article-title-wrapper .article-subtitle {
+  font-size: 1.6rem;
+  @include respond(md) { font-size: 1.8rem; }
+}
+
+.article-content {
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  h1 { font-size: 1.4em; margin-top: 2.5rem; margin-bottom: 2rem; }
+  h2 { font-size: 1.28em; margin-top: 2.2rem; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.14em; margin-top: 1.8rem; margin-bottom: 1.2rem; }
+  h4 { font-size: 1.06em; margin-top: 1.5rem; margin-bottom: 1rem; }
+  h5 { font-size: 1em; margin-top: 1.2rem; margin-bottom: .8rem; }
+  h6 { font-size: 1em; margin-top: 1rem; margin-bottom: .6rem; }
+}
+
+// 高亮标记和行号继承同一套字宽、字号和行高；不对中英文混排插入额外间距。
+code, kbd, samp, pre, .chroma {
+  font-family: var(--code-font-family);
+  font-variant-ligatures: none;
+  text-autospace: no-autospace;
+  letter-spacing: normal;
+}
+
+.article-content code:not(pre code) {
+  font-size: var(--code-inline-size);
+  padding: .15em .35em;
+}
+
+.article-content pre, .highlight pre, .chroma {
+  font-size: var(--code-block-size);
+  line-height: 1.6;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  tab-size: 4;
+}
+
+.article-content pre code,
+.highlight .chroma .line,
+.highlight .chroma .ln,
+.highlight .chroma .lnt,
+.highlight .chroma .cl,
+.highlight .chroma .lntable td {
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.highlight .chroma .lnt,
+.highlight .chroma .ln {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.left-sidebar #main-menu,
+.left-sidebar #main-menu .menu-bottom-section ol {
+  row-gap: 1.8rem;
+}
+.article-content .highlight pre code {
+  font-size: var(--code-block-size);
+}

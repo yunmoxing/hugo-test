@@ -1,0 +1,36 @@
+{{- $mouse := .Get "mouse" | default "" -}}
+{{- $mouseText := .Get "mouseText" | default "" -}}
+{{- $key1 := .Get "key1" | default "" -}}
+{{- $key2 := .Get "key2" | default "" -}}
+{{- $key3 := .Get "key3" | default "" -}}
+{{- $separator := .Get "separator" | default "+" -}}
+{{- $size := .Get "size" | default "normal" -}}
+
+<div class="mouse-keyboard-combo mouse-keyboard-size-{{ $size }}">
+  {{- if $mouse -}}
+    <span class="mouse-container mouse-size-{{ $size }}">
+      <img src="/img/shubiao.png" alt="鼠标" class="mouse-icon" />
+      {{- if $mouseText -}}
+        <span class="mouse-text">{{ $mouseText }}</span>
+      {{- end -}}
+    </span>
+  {{- end -}}
+  
+  {{- if and $mouse $key1 -}}
+    <span class="combo-separator">{{ $separator }}</span>
+  {{- end -}}
+  
+  {{- if $key1 -}}
+    <kbd class="keyboard-key">{{ $key1 }}</kbd>
+  {{- end -}}
+  
+  {{- if $key2 -}}
+    <span class="combo-separator">{{ $separator }}</span>
+    <kbd class="keyboard-key">{{ $key2 }}</kbd>
+  {{- end -}}
+  
+  {{- if $key3 -}}
+    <span class="combo-separator">{{ $separator }}</span>
+    <kbd class="keyboard-key">{{ $key3 }}</kbd>
+  {{- end -}}
+</div>

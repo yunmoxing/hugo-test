@@ -1,0 +1,89 @@
+{{ define "body-class" }}template-home{{ end }}
+{{ define "main" }}
+    <!-- 欢迎背景块 + 一言 -->
+    <div class="welcome-banner">
+        <div class="welcome-content">
+            <h1 class="welcome-title" id="hitokoto-text">加载中...</h1>
+        </div>
+    </div>
+
+    <script>
+        // 一言句子包 CDN：hitokoto-osc/sentences-bundle@latest，共 12 类 7184 条
+        // 分类：a动画(1348) b漫画(91) c游戏(651) d文学(1501) e原创(1124) f网络(727) g其他(608) h影视(153) i诗词(673) j网易云(82) k哲学(203) l抖机灵(23)
+        const HITOKOTO_CDN = 'https://cdn.jsdelivr.net/gh/hitokoto-osc/sentences-bundle@latest';
+        const HITOKOTO_KEYS = ['a','b','c','d','e','f','g','h','i','j','k','l'];
+
+        const localHitokoto = [
+            '生活不是等待暴风雨过去，而是要学会在雨中跳舞。',
+            '不要因为走得太远，忘了我们为什么出发。',
+            '你的时间有限，不要为别人而活。',
+            '成功不是终点，失败也不是末日，继续前进的勇气才最可贵。',
+            '每一个不曾起舞的日子，都是对生命的辜负。',
+            '愿你历经千帆，归来仍是少年。',
+            '山川是不卷收的文章，日月为你掌灯伴读。',
+            '纵然万劫不复，纵然相思入骨，我也待你眉眼如初，岁月如故。',
+            '我们都在阴沟里，但仍有人仰望星空。',
+            '世界以痛吻我，要我报之以歌。'
+        ];
+
+        function showText(html) {
+            const el = document.querySelector('#hitokoto-text');
+            if (el) el.innerHTML = html;
+        }
+
+        function showLocalHitokoto() {
+            showText('「' + localHitokoto[Math.floor(Math.random() * localHitokoto.length)] + '」');
+        }
+
+        async function fetchHitokoto(retries = 2) {
+            const isLocal = /localhost|127\.0\.0\.1|^file:\/\//i.test(location.origin);
+            if (isLocal) {
+                showLocalHitokoto();
+                return;
+            }
+
+            for (let r = 0; r < retries; r++) {
+                try {
+                    const key = HITOKOTO_KEYS[Math.floor(Math.random() * HITOKOTO_KEYS.length)];
+                    const url = HITOKOTO_CDN + '/sentences/' + key + '.json';
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(function() { controller.abort(); }, 5000);
+                    const response = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timeoutId);
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    const list = await response.json();
+                    if (!Array.isArray(list) || list.length === 0) throw new Error('empty');
+                    const one = list[Math.floor(Math.random() * list.length)];
+                    const text = (one && one.hitokoto) ? one.hitokoto : '';
+                    if (text) {
+                        showText('「' + text + '」');
+                        return;
+                    }
+                } catch (err) {
+                    if (r === retries - 1) showLocalHitokoto();
+                    else await new Promise(function(resolve) { setTimeout(resolve, 600); });
+                }
+            }
+            showLocalHitokoto();
+        }
+        document.addEventListener('DOMContentLoaded', fetchHitokoto);
+    </script>
+
+    {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
+    {{ $notHidden := where .Site.RegularPages "Params.hidden" "!=" true }}
+    {{ $filtered := ($pages | intersect $notHidden) }}
+    {{ $pag := .Paginate ($filtered) }}
+
+    <section class="article-list">
+        {{ range $index, $element := $pag.Pages }}
+            {{ partial "article-list/default" . }}
+        {{ end }}
+    </section>
+
+    {{- partial "pagination.html" . -}}
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

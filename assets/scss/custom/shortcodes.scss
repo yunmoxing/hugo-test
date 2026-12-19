@@ -1,0 +1,151 @@
+//---------------------------------------------------
+// 短代码样式 - Shortcodes Styles
+//---------------------------------------------------
+
+// timeline 时间轴样式
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__row {
+  display: flex;
+  padding-left: 4%;
+  height: 90px;
+}
+
+.timeline__time {
+  flex: 0 0 110px;
+  color: #333333; /* 深灰色 */
+  font-size: 17px;
+  text-transform: uppercase;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.timeline__time-text {
+  margin: 0;
+}
+
+.timeline__split-line {
+  position: absolute;
+  top: 0.5rem;
+  right: -20px;
+  height: 100%;
+  width: 2px;
+  background-color: #87CEEB; /* 浅蓝色 (SkyBlue) */
+  z-index: 0;
+}
+
+.timeline__split-line:before {
+  content: "";
+  position: absolute;
+  top: 24%;
+  right: -4px;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  background-color: #87CEEB; /* 浅蓝色 (SkyBlue) */
+  box-shadow: 0 0 0 4px var(--body-background);
+  border-radius: 50%;
+  border: 0px solid #84c4e2;
+  z-index: -1;
+}
+
+.timeline__content {
+  flex: 1;
+  margin-left: 4.5rem;
+  padding: 0.5rem 0 1.2rem 0;
+}
+
+.timeline__title {
+  margin: 0;
+  margin-bottom: 2px;
+  padding-top: 3px;
+  margin-left: 0.5rem;
+  color: var(--content);
+  font-family: var(--base-font-family);
+  font-size: 19px;
+  font-weight: 600;
+  width: fit-content;
+  display: inline-block;
+  vertical-align: middle;
+  /* 垂直居中对齐 */
+}
+
+.timeline__tags {
+  display: inline-block;
+  padding: 0;
+  margin-left: 0.3rem;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.timeline__tag {
+  display: inline-block;
+  color: #333333; /* 深灰色文字，在浅黄色背景上更清晰 */
+  background-color: #FFE082; /* 浅黄色背景 */
+  border: 1.5px solid #FFE082; /* 浅黄色边框 */
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem; /* 稍微增加内边距 */
+  font-size: 13px; /* 从12px增加到13px */
+  white-space: nowrap;
+  line-height: 1.5rem; /* 从1.4rem增加到1.5rem */
+  opacity: 0.9;
+  vertical-align: middle;
+  /* 垂直居中对齐 */
+}
+
+.timeline__description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333333; /* 深灰色 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0.5rem 0 0.4rem 1.5rem;
+  /* 添加 1.5rem 的左侧内边距 */
+}
+
+/* 暗色模式下的时间轴样式 */
+[data-scheme="dark"] {
+  .timeline__time, .timeline__description {
+    color: var(--body-text-color);
+  }
+  
+  .timeline__title {
+    color: var(--card-text-color-main);
+  }
+  
+  .timeline__tag {
+    color: #333333; /* 深灰色文字，在浅黄色背景上更清晰 */
+    background-color: #FFE082; /* 浅黄色背景 */
+    border-color: #FFE082; /* 浅黄色边框 */
+  }
+  
+  .timeline__split-line {
+    background-color: #87CEEB; /* 保持浅蓝色线条 */
+  }
+  
+  .timeline__split-line:before {
+    background-color: #87CEEB; /* 保持浅蓝色圆点 */
+  }
+}
+
+/* 响应式设计 - 移动端适配 */
+@media screen and (max-width: 768px) {
+  .timeline__time {
+    font-size: 14px;
+    /* 在小屏幕上使用较小的字体大小 */
+  }
+  .timeline__title {
+    font-size: 16px;
+    /* 在小屏幕上使用较小的字体大小 */
+  }
+  .timeline__description {
+    font-size: 14px;
+    /* 在小屏幕上使用较小的字体大小 */
+  }
+}

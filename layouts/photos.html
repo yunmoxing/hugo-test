@@ -1,0 +1,134 @@
+{{ define "main" }}
+<div class="button-group">
+    <button class="filter-button" data-category="-">&nbsp;All&nbsp;</button>
+    <button class="filter-button" data-category="日常">#日常</button>
+    <button class="filter-button" data-category="风景">#风景</button>
+    <button class="filter-button" data-category="头像">#头像</button>
+    <button class="filter-button" data-category="壁纸">#壁纸</button>
+    <button class="filter-button" data-category="火车">#火车</button>
+
+</div>
+<div class="gallery-photos page">
+  {{ $photos := readDir "./static/photos" }}
+  {{ range shuffle $photos }}
+    {{ if and (not .IsDir) (findRE "(?i)\\.(gif|jpe?g|tiff|png|bmp|webp|avif|jxl)$" .Name) }}
+      {{- $url := printf "photos/%s" .Name | relURL -}}
+      {{- $title := .Name | replaceRE "^[0-9 -]+(.*)[.].*" "$1" -}}
+      {{- $size := try (images.Config (printf "static/photos/%s" .Name)) -}}
+    <a class="gallery-photo" href="{{ $url }}" data-fancybox="photos">
+      <img class="photo-img" loading="lazy" decoding="async" src="{{ $url }}" alt="{{ .Name }}"
+           {{ with $size.Value }}width="{{ .Width }}" height="{{ .Height }}"{{ end }}>
+      <span class="photo-title">{{ $title }}</span>
+    </a>
+    {{ end }}
+  {{ end }}
+</div>
+
+<style>
+.gallery-photos {
+    width: 100%;
+    column-count: 4;
+    column-gap: 0;
+}
+.gallery-photo {
+    display: block;
+    break-inside: avoid;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 8px;
+    transition: opacity .35s ease, filter .35s ease;
+}
+.gallery-photo.faded{opacity: 0.2;filter: grayscale(20%);}
+.gallery-photo img{
+    display: block;
+    width:100%;
+    height:auto;
+    border-radius: inherit;
+    padding:0;
+    animation: fadeIn 1s;
+    cursor: pointer;
+    transition: all .4s ease-in-out;
+}
+.gallery-photo span.photo-title{
+    padding:0px 8px;
+    display:none;
+    animation: fadeIn 1s;
+    position:absolute;
+    bottom:4px;
+    left:4px;
+    border-radius:10px;
+    background-color: #a3dfff;
+    color: #000000;
+    font-size:1.2rem
+}
+.gallery-photo:hover span.photo-title,.gallery-photo:focus-visible span.photo-title{display:block;}
+.gallery-photo:hover img{transform: scale(1.1);}
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    justify-content: center;
+}
+.filter-button {
+    padding: 8px;
+    background-color: var(--card-background);
+    color: #75daff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.filter-button:hover {color: #5e88f7;}
+.selected-button {
+    background-color: #CCE8CF;
+    color: #000;
+}
+@media screen and (max-width: 1280px) {
+    .gallery-photos{column-count:3;}
+}
+@media screen and (max-width: 860px) {
+    .gallery-photos{column-count:2;}
+}
+@media screen and (max-width: 540px) {
+    .button-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 100px));
+        gap: 10px;
+        padding: 0 8px;
+    }
+}
+@keyframes fadeIn{
+	0% {opacity: 0;}
+   100% {opacity: 1;}
+}
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const filterButtons = document.querySelectorAll('.filter-button');
+    const galleryPhotos = document.querySelectorAll('.gallery-photo');
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const category = button.getAttribute('data-category');
+            if (category === '-') {
+                // 全部：移除淡化
+                galleryPhotos.forEach(photo => photo.classList.remove('faded'));
+            } else {
+                // 不匹配项淡化，匹配项正常
+                galleryPhotos.forEach(photo => {
+                    const imageName = photo.querySelector('.photo-img').getAttribute('alt');
+                    if (imageName.includes(category)) {
+                        photo.classList.remove('faded');
+                    } else {
+                        photo.classList.add('faded');
+                    }
+                });
+            }
+            // 按钮选中态
+            filterButtons.forEach(btn => btn.classList.remove('selected-button'));
+            button.classList.add('selected-button');
+        });
+    });
+});
+</script>
+{{ end }}

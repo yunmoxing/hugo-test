@@ -1,0 +1,529 @@
+{{ define "body-class" }}template-movies{{ end }}
+{{ define "main" }}
+    <header>
+        <h2 class="article-title">观影记录</h2>
+    </header>
+
+    <!-- Movies Section -->
+    {{ $moviesData := hugo.Data.movies }}
+    {{ $currentYear := now.Format "2006" }}
+
+    {{ $sortedYears := slice }}
+    {{ range $year, $movies := $moviesData }}
+        {{ $sortedYears = $sortedYears | append $year }}
+    {{ end }}
+    {{ $sortedYears = sort $sortedYears "value" "desc" }}
+
+    {{ $latestYear := index $sortedYears 0 }}
+
+    <div class="year-buttons">
+        {{ range $sortedYears }}
+            <button class="year-btn{{ if eq . $latestYear }} active{{ end }}" data-year="{{ . }}">{{ . }}</button>
+        {{ end }}
+    </div>
+
+    {{ if $moviesData }}
+    <h3 class="section-title">电影</h3>
+
+    {{ range $year, $movies := $moviesData }}
+        <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="movies">
+            {{ range $movies }}
+                {{ $review := or .personal_review .review }}
+                {{ if .link }}
+                    <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="movie-card-link">
+                {{ end }}
+                <div class="movie-card movie-flip-card{{ if .link }} clickable{{ end }}"{{ if not .link }} tabindex="0" role="button" aria-label="查看 {{ .title }} 的个人影评"{{ end }}>
+                    <div class="movie-card-inner">
+                        <div class="movie-card-face movie-card-front">
+                            <div class="movie-poster">
+                                {{ if .cover }}
+                                    <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy">
+                                {{ else }}
+                                    <div class="no-poster">No Poster Available</div>
+                                {{ end }}
+                            </div>
+                            <div class="movie-info">
+                                <h3 class="movie-title">{{ .title }} <span class="movie-year">{{ .year }}</span></h3>
+                                <div class="movie-meta">
+                                    {{ if or .rating .rating_display }}
+                                        <span class="rating">媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
+                                    {{ end }}
+                                    {{ if or .personal_rating .personal_rating_display }}
+                                        <span class="rating">个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-card-face movie-card-back">
+                            <p class="movie-review-text{{ if not $review }} is-placeholder{{ end }}">{{ with $review }}{{ . }}{{ else }}暂无个人影评{{ end }}</p>
+                            <div class="movie-review-meta">
+                                <span>{{ .year }}</span>
+                                {{ if or .personal_rating .personal_rating_display }}
+                                    <span>个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
+                                {{ end }}
+                                {{ if or .rating .rating_display }}
+                                    <span>媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
+                                {{ end }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ if .link }}
+                    </a>
+                {{ end }}
+            {{ end }}
+        </div>
+    {{ end }}
+    {{ end }}
+
+    <!-- TV Shows Section -->
+    {{ $tvData := hugo.Data.shows }}
+    
+    {{ $tvSortedYears := slice }}
+    {{ range $year, $shows := $tvData }}
+        {{ $tvSortedYears = $tvSortedYears | append $year }}
+    {{ end }}
+
+    <h3 class="section-title">剧集</h3>
+
+    {{ range $year, $shows := $tvData }}
+        <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="tv">
+            {{ range $shows }}
+                {{ $review := or .personal_review .review }}
+                {{ if .link }}
+                    <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="movie-card-link">
+                {{ end }}
+                <div class="movie-card movie-flip-card{{ if .link }} clickable{{ end }}"{{ if not .link }} tabindex="0" role="button" aria-label="查看 {{ .title }} 的个人影评"{{ end }}>
+                    <div class="movie-card-inner">
+                        <div class="movie-card-face movie-card-front">
+                            <div class="movie-poster">
+                                {{ if .cover }}
+                                    <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy">
+                                {{ else }}
+                                    <div class="no-poster">No Poster Available</div>
+                                {{ end }}
+                            </div>
+                            <div class="movie-info">
+                                <h3 class="movie-title">{{ .title }} <span class="movie-year">{{ .year }}</span></h3>
+                                <div class="movie-meta">
+                                    {{ if or .rating .rating_display }}
+                                        <span class="rating">媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
+                                    {{ end }}
+                                    {{ if or .personal_rating .personal_rating_display }}
+                                        <span class="rating">个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
+                                    {{ end }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="movie-card-face movie-card-back">
+                            <p class="movie-review-text{{ if not $review }} is-placeholder{{ end }}">{{ with $review }}{{ . }}{{ else }}暂无个人影评{{ end }}</p>
+                            <div class="movie-review-meta">
+                                <span>{{ .year }}</span>
+                                {{ if or .personal_rating .personal_rating_display }}
+                                    <span>个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
+                                {{ end }}
+                                {{ if or .rating .rating_display }}
+                                    <span>媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
+                                {{ end }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ if .link }}
+                    </a>
+                {{ end }}
+            {{ end }}
+        </div>
+    {{ end }}
+
+    <!-- Books Section -->
+    {{ $booksData := hugo.Data.books }}
+    
+    {{ $bookSortedYears := slice }}
+    {{ range $year, $books := $booksData }}
+        {{ $bookSortedYears = $bookSortedYears | append $year }}
+    {{ end }}
+
+    <h3 class="section-title">书籍</h3>
+
+    {{ range $year, $books := $booksData }}
+        <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="books">
+            {{ range $books }}
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        {{ if .cover }}
+                            <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy">
+                        {{ else }}
+                            <div class="no-poster">No Cover Available</div>
+                        {{ end }}
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">{{ .title }} <span class="movie-year">{{ .year }}</span></h3>
+                        <div class="movie-meta">
+                            {{ if or .rating .rating_display }}
+                                <span class="rating">⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
+                            {{ end }}
+                        </div>
+                    </div>
+                </div>
+            {{ end }}
+        </div>
+    {{ end }}
+
+    <style>
+        .section-title {
+            margin: 0rem 0 0.5rem 0;   
+            font-size: 1.8rem;
+            color: var(--card-text-color-main);
+        }
+
+        .year-buttons {
+            margin: 0rem 0;
+            text-align: left;
+        }
+
+        .year-btn {
+            padding: 0.7rem 1.5rem;
+            margin: 0 0rem;
+            border: 2px solid var(--card-background);
+            background: transparent;
+            color: var(--card-text-color-secondary);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.6rem;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+
+        .year-btn:hover {
+            opacity: 0.9;
+            border-color: var(--accent-color);
+        }
+
+        .year-btn.active {
+            background: var(--accent-color);
+            color: var(--accent-color-text);
+            border-color: var(--accent-color);
+            opacity: 1;
+        }
+
+         
+        [data-scheme="light"] .year-btn.active {
+            background: #87CEEB;
+            color: #4f5050;
+            border-color: #87CEEB;
+        }
+
+        .movies-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            padding: 0rem 0;   
+        }
+        
+        @media (min-width: 768px) {
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1.2rem;
+            }
+        }
+        
+        .movies-grid.active {
+            display: grid;
+        }
+        
+        .movie-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .movie-card {
+            background: var(--card-background);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+        }
+
+        .movie-flip-card {
+            background-color: transparent;
+            border: none;
+            border-radius: 18px;
+            box-shadow: none;
+            overflow: visible;
+            perspective: 1000px;
+        }
+
+        .movie-card-inner {
+            position: relative;
+            width: 100%;
+            text-align: left;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .movie-flip-card:hover .movie-card-inner,
+        .movie-flip-card:focus-within .movie-card-inner,
+        .movie-flip-card.is-flipped .movie-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .movie-card-face {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            background: var(--card-background);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 18px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        .movie-card-front {
+            position: relative;
+            color: var(--card-text-color-main);
+        }
+
+        .movie-card-back {
+            position: absolute;
+            inset: 0;
+            justify-content: flex-start;
+            gap: 0.8rem;
+            padding: 1.2rem 1.1rem;
+            background: #f8fbf6;
+            color: var(--card-text-color-main);
+            transform: rotateY(180deg);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        .movie-card.clickable {
+            cursor: pointer;
+        }
+
+        .movie-card.clickable:hover {
+            transform: translateY(-2px);
+        }
+
+        .movie-flip-card:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .movie-flip-card.clickable:hover {
+            transform: none;
+        }
+        
+        .movie-poster {
+            position: relative;
+            padding-top: 145%;
+            background: #4accfb;
+        }
+        
+        .movie-poster img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .no-poster {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #61dafe;
+            font-size: 0.9rem;
+        }
+        
+        .movie-info {
+            display: grid;
+            gap: 0.55rem;
+            padding: 0.95rem 1rem 0.9rem;
+        }
+        
+        .movie-title {
+            margin: 0;
+            font-size: 1.55rem;
+            line-height: 1.3;
+            font-weight: 700;
+            color: var(--card-text-color-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .movie-year {
+            font-size: 1.2rem;
+            color: var(--card-text-color-secondary);
+            font-weight: 600;
+            flex-shrink: 0;
+            line-height: 1.2;
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            font-size: 1.2rem;
+            color: var(--card-text-color-secondary);
+        }
+
+        .rating {
+            font-size: 1.2rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .movie-review-text {
+            margin: 0;
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            font-size: 1.38rem;
+            line-height: 1.6;
+            color: var(--card-text-color-secondary);
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .movie-review-text.is-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .movie-review-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .movie-review-meta span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.1rem;
+            padding: 0 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            font-size: 1.05rem;
+            color: var(--card-text-color-secondary);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 767px) {
+            .movie-info {
+                padding: 0.85rem 0.9rem 0.8rem;
+            }
+
+            .movie-title {
+                font-size: 1.4rem;
+            }
+
+            .movie-year {
+                font-size: 1.05rem;
+            }
+
+            .rating {
+                font-size: 1.05rem;
+            }
+
+            .movie-card-back {
+                padding: 1rem 0.95rem;
+            }
+
+            .movie-review-text {
+                font-size: 1.18rem;
+            }
+
+            .movie-review-meta span {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearButtons = document.querySelectorAll('.year-btn');
+            const grids = document.querySelectorAll('.movies-grid');
+            const flipCards = document.querySelectorAll('.movie-flip-card');
+            const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            yearButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const year = this.dataset.year;
+                    
+                    // Remove active class from all buttons
+                    yearButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Remove active class from all grids
+                    grids.forEach(grid => grid.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Add active class to all corresponding grids with matching year
+                    document.querySelectorAll(`.movies-grid[data-year="${year}"]`).forEach(grid => {
+                        grid.classList.add('active');
+                    });
+                });
+            });
+
+            if (!supportsHover && flipCards.length > 0) {
+                const resetFlippedCards = function(exceptCard) {
+                    flipCards.forEach(card => {
+                        if (card !== exceptCard) {
+                            card.classList.remove('is-flipped');
+                        }
+                    });
+                };
+
+                flipCards.forEach(card => {
+                    const link = card.closest('.movie-card-link');
+                    const handleFlip = function(event) {
+                        if (!card.classList.contains('is-flipped')) {
+                            event.preventDefault();
+                            resetFlippedCards(card);
+                            card.classList.add('is-flipped');
+                            return;
+                        }
+
+                        if (!link) {
+                            event.preventDefault();
+                            card.classList.remove('is-flipped');
+                        }
+                    };
+
+                    if (link) {
+                        link.addEventListener('click', handleFlip);
+                    } else {
+                        card.addEventListener('click', handleFlip);
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!event.target.closest('.movie-flip-card')) {
+                        resetFlippedCards();
+                    }
+                });
+            }
+        });
+    </script>
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}

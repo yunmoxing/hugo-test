@@ -1,0 +1,83 @@
+2026:
+  - title: 飞驰人生3
+    cover: /img/movies/2026/feichi3.jpg
+    year: 2026
+    rating: 7.3
+    link: https://www.themoviedb.org/movie/1462229-3
+  - title: 志愿军：浴血和平
+    cover: /img/movies/2026/zhiyuanjun3.jpg
+    year: 2026
+    rating: 7.1
+    link: https://www.themoviedb.org/movie/1543134
+  - title: 捕风追影
+    cover: /img/movies/2026/bufeng.jpg
+    year: 2026
+    rating: 8.1
+    link: https://www.themoviedb.org/movie/1473025
+  - title: 火锅艺术家
+    cover: /img/movies/2026/huoguoyishujia.jpg
+    year: 2026
+    rating: 6.3
+    link: https://www.themoviedb.org/movie/1397679
+2025:
+  - title: F1：狂飙飞车
+    cover: /img/movies/2025/F1.jpg
+    year: 2025
+    rating: 8.7
+    link: https://www.themoviedb.org/movie/911430-f1
+  - title: 浪浪山小妖怪
+    cover: /img/movies/2025/langlang.jpg
+    year: 2025
+    rating: 8.5
+    link: https://www.themoviedb.org/movie/1304434
+  - title: The Bad Guys 2
+    cover: /img/movies/2025/BG2.jpg
+    year: 2025
+    rating: 7.7
+    link: https://www.themoviedb.org/movie/1175942-the-bad-guys-2
+  - title: 哪吒之魔童闹海
+    cover: /img/movies/2025/nezha2.jpg
+    year: 2025
+    rating: 8.4
+    link: https://www.themoviedb.org/movie/980477
+2024:
+  - title: 飞驰人生2 
+    cover: /img/movies/2024/feichi2.jpg
+    year: 2024
+    rating: 7.6
+    link: https://www.themoviedb.org/movie/1228891-2
+  - title: 周处除三害
+    cover: /img/movies/2024/zhouchu.jpg
+    rating: 8.1
+    year: 2024
+    link: https://www.themoviedb.org/movie/1046090
+  - title: 误杀3
+    cover: /img/movies/2024/wusha3.jpg
+    rating: 6.0
+    year: 2024
+    link: https://www.themoviedb.org/movie/1311537-3
+  - title: 志愿军：存亡之战
+    cover: /img/movies/2024/zhiyuanjun2.jpg
+    rating: 6.7
+    year: 2024
+    link: https://www.themoviedb.org/movie/1298727
+2023:
+  - title: 志愿军：雄兵出击
+    cover: /img/movies/2023/zhiyuanjun.jpg
+    year: 2023
+    rating: 6.9
+    link: https://www.themoviedb.org/movie/1076500
+  - title: 莫斯科行动
+    cover: /img/movies/2023/mosike.jpg
+    year: 2023
+    rating: 7.0
+    link: https://www.themoviedb.org/movie/783121-93
+2022:
+  - title: 长津湖之水门桥
+    cover: /img/movies/2022/chang2.jpg
+    year: 2022
+    rating: 7.2
+    link: https://www.themoviedb.org/movie/928123
+
+
+

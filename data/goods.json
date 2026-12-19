@@ -1,0 +1,21 @@
+{
+  "goods": [
+    {
+      "title": "联想小新Pro 16",
+      "description": "i9-12900H,比某些i7都不如(≖＿≖)✧ (2023.8.15购入)",
+      "image": "/goods/computer.png"
+    },
+    {
+      "title": "荣耀X50",
+      "description": "这影像我都懒得喷，白天过曝，晚上噪点，续航还拉垮，NFC也没，但真耐摔(2023.8.1购入)",
+      "image": "/goods/honor-x50.png"
+    },
+    {
+      "title": "真我GT7pro",
+      "description": "充电时真的快，续航也还行，还有GT模式可以调教游戏性能，拍照一般般,其它还行(2025.10.15购入)",
+      "image": "/goods/realme-gt7pro.png"
+    }
+  ]
+}
+
+

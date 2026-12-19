@@ -1,0 +1,104 @@
+{{- $context := .Context -}}
+{{- $isSingleView := .IsSingleView -}}
+<div class="article-details">
+    {{ if and $context.Params.categories $isSingleView }}
+    <header class="article-category">
+        {{ range ($context.GetTerms "categories") }}
+            <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="background-color: {{ .background }}; color: {{ .color }};"{{ end }}>
+                {{ .LinkTitle }}
+            </a>
+        {{ end }}
+    </header>
+    {{ end }}
+
+    <div class="article-title-wrapper">
+        <div class="article-title-row">
+            <h2 class="article-title">
+                <a href="{{ $context.RelPermalink }}">
+                    {{- $context.Title -}}
+                </a>
+            </h2>
+
+            {{ if and $context.Params.categories (not $isSingleView) }}
+            <div class="article-category article-category--inline">
+                {{ range first 1 ($context.GetTerms "categories") }}
+                    <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="background-color: {{ .background }}; color: {{ .color }};"{{ end }}>
+                        {{ .LinkTitle }}
+                    </a>
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+    
+        {{ with $context.Description }}
+        <h3 class="article-subtitle">
+            {{ . }}
+        </h3>
+        {{ end }}
+    </div>
+
+    {{ $showReadingTime := $context.Params.readingTime | default ($context.Site.Params.article.readingTime) }}
+    {{ $showDate := not $context.Date.IsZero }}
+    {{ $scratch := newScratch }}
+    {{ $scratch.Set "showLastMod" false }}
+    {{ with $context.File }}
+        {{ $sourcePath := printf "content/%s" .Path }}
+        {{ if fileExists $sourcePath }}
+            {{ $source := readFile $sourcePath }}
+            {{ $frontMatter := "" }}
+            {{ if hasPrefix $source "---" }}
+                {{ $parts := split $source "---" }}
+                {{ if ge (len $parts) 3 }}
+                    {{ $frontMatter = index $parts 1 }}
+                {{ end }}
+            {{ end }}
+            {{ $scratch.Set "showLastMod" (gt (len (findRE `(?mi)^lastmod\s*:` $frontMatter 1)) 0) }}
+        {{ end }}
+    {{ end }}
+    {{ $showLastMod := $scratch.Get "showLastMod" }}
+    {{ $showFooter := or $showDate $showReadingTime $showLastMod }}
+    {{ if $showFooter }}
+    <footer class="article-time">
+        {{ if $showDate }}
+            <div class="article-time--dates">
+                <div class="article-meta-item">
+                    {{ partial "helper/icon" "date" }}
+                    <time class="article-time--published">
+                        {{- $context.Date | time.Format "2006-01-02" -}}
+                    </time>
+                </div>
+                {{ if $showLastMod }}
+                    <div class="separator">|</div>
+                    <div class="article-meta-item article-time--lastmod-inline">
+                        {{ partial "helper/icon" "pencil-minus" }}
+                        <time class="article-time--lastmod">
+                            {{ $context.Lastmod | time.Format "2006-01-02" }}
+                        </time>
+                    </div>
+                {{ end }}
+            </div>
+        {{ end }}
+
+        {{ if and (not $isSingleView) $showReadingTime }}
+            {{ if $showDate }}<div class="separator">|</div>{{ end }}
+            <div class="article-meta-item article-time--reading-wrapper">
+                {{ partial "helper/icon" "clock" }}
+                <time class="article-time--reading">
+                    {{ T "article.readingTime" $context.ReadingTime }}
+                </time>
+            </div>
+        {{ end }}
+    </footer>
+    {{ end }}
+
+    {{ if $context.IsTranslated }}
+        <footer class="article-translations">
+            {{ partial "helper/icon" "language" }}
+            <div>
+                {{ range $context.Translations }}
+                    <a href="{{ .Permalink }}" class="link">{{ .Language.LanguageName }}</a>
+                {{ end }}
+            </div>
+        </footer>
+    {{ end }}
+</div>

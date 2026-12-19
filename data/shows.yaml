@@ -1,0 +1,71 @@
+2026:
+  - title: 年少有为
+    cover: /img/shows/2026/nianshaoyouwei.jpg
+    year: 2026
+    rating_display: 暂无评分
+    personal_rating: 8.0
+    link: https://www.themoviedb.org/tv/278882
+  - title: 铁拳教育
+    cover: /img/shows/2026/tiequanjiaoyu.jpg
+    year: 2026
+    rating_display: 8.8
+    personal_rating: 9.0
+    link: https://www.themoviedb.org/tv/276161
+    personal_review: 全剧不拖沓，爽点也很足，期待第二季
+2025:
+  - title: 沧元图
+    cover: /img/shows/2025/cangyuantu.jpg
+    year: 2025
+    rating: 8.6
+    personal_rating: 8.5
+    link: https://www.themoviedb.org/tv/229192
+2024:
+  - title: 春色寄情人
+    cover: /img/shows/2024/chunse.jpg
+    year: 2024
+    rating: 7.9
+    link: https://www.themoviedb.org/tv/244621-chun-se-ji-qing-ren
+  - title: 在暴雪时分
+    cover: /img/shows/2024/baoxue.jpg
+    year: 2024
+    rating: 6.5
+    link: https://www.themoviedb.org/tv/221112
+  - title: 唐朝诡事录之西行
+    cover: /img/shows/2024/tanggui2.jpg
+    year: 2024
+    rating: 8.6
+    link: https://www.themoviedb.org/tv/278010
+  - title: 斩神之凡尘神域
+    cover: /img/shows/2024/zhanshen.jpg 
+    year: 2024
+    rating: 8.5
+    link: https://www.themoviedb.org/tv/259231
+2023:
+  - title: 完美世界
+    cover: /img/shows/2023/wanmei.jpg
+    year: 2023
+    rating: 7.8
+    link: https://www.themoviedb.org/tv/124003
+  - title: 画江湖之不良人6
+    cover: /img/shows/2023/buliangren6.jpg
+    year: 2023
+    rating: 9.4
+    personal_rating: 9.5
+    link: https://www.themoviedb.org/tv/302809
+  - title: 画江湖之不良人5
+    cover: /img/shows/2023/buliangren5.jpg
+    year: 2023
+    rating: 8.3
+    personal_rating: 9.0
+    link: 
+2022:
+  - title: 点燃我，温暖你
+    cover: /img/shows/2022/dianranwo.jpg
+    year: 2022
+    rating: 7.7
+    link: https://www.themoviedb.org/tv/134331
+  - title: 唐朝诡事录
+    cover: /img/shows/2022/tanggui.jpg
+    year: 2022
+    rating: 8.0
+    link: https://www.themoviedb.org/tv/211089

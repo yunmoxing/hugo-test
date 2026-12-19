@@ -1,0 +1,41 @@
+{{- $ThemeVersion := "4.0.4" -}}
+<footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        {{ if and (.Site.Params.footer.since) (ne .Site.Params.footer.since (int (now.Format "2006"))) }}
+            {{ .Site.Params.footer.since }} - 
+        {{ end }}
+        {{ now.Format "2006" }} {{ default .Site.Title .Site.Copyright }}
+    </section>
+    
+    <section class="powerby">
+        {{ with .Site.Params.footer.customText }}
+            <span class="runtime-display">{{ . | safeHTML }}</span> <br/>
+        {{ end }}
+
+        {{/* 文章统计信息 */}}
+        {{ if .Site.Params.footer.showStats }}
+            {{- $posts := where .Site.RegularPages "Section" "post" -}}
+            {{- $totalWords := 0 -}}
+            {{- range $posts -}}
+                {{- $totalWords = add $totalWords .WordCount -}}
+            {{- end -}}
+            {{- $totalWordsK := div $totalWords 1000.0 -}}
+            <span class="site-stats">共发表 {{ len $posts }} 篇文章・总计 {{ printf "%.2f" $totalWordsK }}k 字</span> <br/>
+        {{ end }}
+
+        {{/* 访问量统计信息 */}}
+        {{ if .Site.Params.footer.showPageViews }}
+            <span class="page-views" id="site-pageviews">本站总访问量 <span id="pageviews-count">0</span> 次</span> <br/>
+        {{ end }}
+
+        {{- $Generator := `<a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>` -}}
+        {{- $Theme := printf `<b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="%s">Stack</a></b>` $ThemeVersion -}}
+        {{- $DesignedBy := `<a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>` -}}
+
+        {{ T "footer.builtWith" (dict "Generator" $Generator) | safeHTML }} <br />
+        {{ T "footer.designedBy" (dict "Theme" $Theme "DesignedBy" $DesignedBy) | safeHTML }}
+    </section>
+</footer>
+
+

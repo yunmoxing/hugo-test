@@ -1,0 +1,45 @@
+{
+  "software": [
+    {
+        "image": "/apps/obsidian-icon.png",
+        "title": "Obsidian",
+        "info": "知识管理笔记类软件，颜值超高，插件丰富，偶尔用来写点东西",
+        "win": "Win",
+        "android": "Android",
+        "mianfei": "免费",
+        "link": "https://obsidian.md/",
+        "hasBackground": true
+    },
+    {
+      "image": "/apps/VSCode-icon.png",
+      "title": "VSCode",
+      "info": "代码编辑软件，功能强大，插件丰富，配合Cursor使用更佳。",
+      "win": "Win",
+      "macos": "macOS",
+      "mianfei": "免费",
+      "link": "https://code.visualstudio.com/",
+      "hasBackground": true
+    },
+    {
+      "image": "/apps/capcut-icon.png",
+      "title": "剪映专业版",
+      "info": "剪视频必备，模板功能非常适合我这种小白。",
+      "win": "Win",
+      "macos": "macOS",
+      "fufei": "付费",
+      "link": "https://www.capcut.cn/",
+      "hasBackground": true
+    },
+    {
+      "image": "/apps/localsend-icon.png", 
+      "title": "Localsend",
+      "info": "局域网内文件传输工具，速度快，界面简洁，支持多平台。",
+      "win": "Win",
+      "macos": "macOS",
+      "android": "Android",
+      "mianfei": "免费",
+      "link": "https://localsend.org/zh-CN",
+      "hasBackground": true
+    }
+  ]
+}

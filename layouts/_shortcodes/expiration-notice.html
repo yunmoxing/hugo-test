@@ -1,0 +1,26 @@
+<!-- layouts/shortcodes/expiration-notice.html -->
+{{- $id := printf "expiration-notice-%d" .Ordinal -}}
+<span id="{{ $id }}">上次更新于 {{ .Page.Lastmod.Format "2006-01-02" }}，部分内容可能已经过期。</span>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const lastModified = new Date('{{ .Page.Lastmod.Format "2006-01-02T15:04:05-0700" }}');
+        const now = new Date();
+        const duration = now - lastModified;
+        const days = Math.floor(duration / (1000 * 60 * 60 * 24));
+        const years = Math.floor(days / 365);
+        const remainingDays = days % 365;
+        
+        let updateText = "";
+        if (years >= 1) {
+            updateText = `上次更新于 ${years} 年 ${remainingDays} 天前，部分内容可能已经过期。`;
+        } else {
+            updateText = `上次更新于 ${days} 天前，部分内容可能已经过期。`;
+        }
+        
+        const target = document.getElementById('{{ $id }}');
+        if (target) {
+            target.textContent = updateText;
+        }
+    });
+</script>

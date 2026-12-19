@@ -1,0 +1,12 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $class := printf "alert-%s" $type -}}
+
+<div class="{{ $class }}">
+  <blockquote>
+    {{- if $title -}}
+      <h4>{{ $title }}</h4>
+    {{- end -}}
+    <p>{{ .Inner | markdownify }}</p>
+  </blockquote>
+</div>

@@ -1,0 +1,42 @@
+name: deploy
+
+# 代码提交到main分支时触发github action
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+        - name: Checkout
+          uses: actions/checkout@v4
+          with:
+              fetch-depth: 0
+              submodules: recursive
+        - name: Get Hugo version
+          id: hugo-version
+          run: echo "version=$(cat .hugo-version)" >> $GITHUB_OUTPUT
+        - name: Setup Hugo
+          uses: peaceiris/actions-hugo@v3
+          with:
+              hugo-version: ${{ steps.hugo-version.outputs.version }}
+        - name: Install Dart Sass
+          run: |
+              curl -fsSL --retry 3 "https://github.com/sass/dart-sass/releases/download/2.2.0/dart-sass-2.2.0-linux-x64.tar.gz" -o "$RUNNER_TEMP/sass.tgz"
+              echo "6e9b1ab103672d78b90bcd5e3bf7cf3c30ba8cc934764a6d0d50d4fc446432d3  $RUNNER_TEMP/sass.tgz" | sha256sum -c -
+              tar -xzf "$RUNNER_TEMP/sass.tgz" -C "$RUNNER_TEMP"
+              echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
+
+        - name: Build Web
+          run: hugo
+
+        - name: Deploy Web
+          uses: peaceiris/actions-gh-pages@v4
+          with:
+              PERSONAL_TOKEN: ${{ secrets.TOKEN }}
+              EXTERNAL_REPOSITORY: yunmoxing/yan-hugo-main
+              PUBLISH_BRANCH: main
+              PUBLISH_DIR: ./public
+              commit_message: auto deploy

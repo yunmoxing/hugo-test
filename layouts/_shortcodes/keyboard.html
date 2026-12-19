@@ -1,0 +1,4 @@
+{{- $key := .Get "key" | default "" -}}
+{{- $text := .Get "text" | default $key -}}
+
+<kbd>{{ $text }}</kbd>

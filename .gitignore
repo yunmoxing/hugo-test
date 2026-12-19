@@ -1,0 +1,12 @@
+/public/
+/resources/_gen/
+/.tmpdist/
+/.hugo_build.lock
+/.vscode/
+/themes/hugo-theme-stack-3.30.0/
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+/themes/hugo-theme-stack-3.32.0/

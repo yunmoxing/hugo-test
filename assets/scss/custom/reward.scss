@@ -1,0 +1,144 @@
+/* 赞赏功能样式 */
+.post-reward {
+    margin-top: 20px;
+    padding-top: 20px;
+    text-align: center;
+    border-top: 1px dashed #e6e6e6;
+}
+
+/* Uiverse.io 风格的按钮样式 */
+.cssbuttons-io-button {
+    background: #a370f0;
+    color: white;
+    font-family: inherit;
+    padding: 0.35em;
+    padding-left: 1.2em;
+    font-size: 17px;
+    font-weight: 500;
+    border-radius: 0.9em;
+    border: none;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    box-shadow: inset 0 0 1.6em -0.6em #714da6;
+    overflow: hidden;
+    position: relative;
+    height: 2.8em;
+    padding-right: 3.3em;
+    cursor: pointer;
+    /* 使按钮居中并设为更短宽度（再短一点），同时允许在窄屏时缩放 */
+    margin: 15px auto;
+    width: 160px; /* 再缩短的目标宽度 */
+    max-width: calc(100% - 40px);
+    min-width: 80px;
+}
+
+.cssbuttons-io-button .icon {
+    background: white;
+    margin-left: 1em;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.2em;
+    width: 2.2em;
+    border-radius: 0.7em;
+    box-shadow: 0.1em 0.1em 0.6em 0.2em #7b52b9;
+    right: 0.3em;
+    transition: all 0.3s;
+}
+
+.cssbuttons-io-button:hover .icon {
+    width: calc(100% - 0.6em);
+}
+
+.cssbuttons-io-button .icon svg {
+    width: 1.1em;
+    transition: transform 0.3s;
+    color: #7b52b9;
+}
+
+.cssbuttons-io-button:hover .icon svg {
+    transform: translateX(0.1em);
+}
+
+.cssbuttons-io-button:active .icon {
+    transform: scale(0.95);
+}
+
+.post-reward #reward:checked ~ .qr-code {
+    display: block;
+    animation: fadeInUp 0.5s ease;
+}
+
+.post-reward #reward:checked ~ .cssbuttons-io-button {
+    display: none;
+}
+
+.post-reward .qr-code {
+    display: none;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.post-reward .qr-code .qr-code-image {
+    display: inline-block;
+    margin: 15px 40px;
+    text-align: center;
+    vertical-align: top;
+}
+
+.post-reward .qr-code .qr-code-image span {
+    display: block;
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    width: 100%;
+}
+
+.post-reward .qr-code .qr-code-image img {
+    width: 200px;
+    height: 200px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.post-reward .qr-code .qr-code-image:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .post-reward .qr-code .qr-code-image {
+        margin: 10px 20px;
+        text-align: center;
+    }
+    
+    .post-reward .qr-code .qr-code-image span {
+        font-size: 16px;
+        margin: 0 0 15px 0;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .post-reward .qr-code .qr-code-image img {
+        width: 150px;
+        height: 150px;
+    }
+}
+

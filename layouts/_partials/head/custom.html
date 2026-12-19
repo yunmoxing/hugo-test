@@ -1,0 +1,294 @@
+<!-- 自定义鼠标指针特效 -->
+<!-- 博客名渐变流动效果 -->
+<style>
+#cursor {
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    background: #2ED8F1;
+    border-radius: 8px;
+    opacity: 0.25;
+    z-index: 10086;
+    pointer-events: none;
+    transition: 0.2s ease-in-out;
+    transition-property: background, opacity, transform;
+}
+
+#cursor.hidden {
+    opacity: 0;
+}
+
+#cursor.hover {
+    opacity: 0.1;
+    transform: scale(2.5);
+}
+
+#cursor.active {
+    opacity: 0.5;
+    transform: scale(0.5);
+}
+
+/* 博客名渐变流动效果 */
+.site-name a {
+    background: linear-gradient(90deg, #111111 0%, #4a4a4a 50%, #8a8a8a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.site-name a:hover {
+    animation: gradientFlow 6s ease-in-out infinite;
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+/* 确保渐变效果在深色模式下也能正常显示 */
+[data-scheme="dark"] .site-name a {
+    background: linear-gradient(90deg, #f2f2f2 0%, #c8c8c8 55%, #9a9a9a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+</style>
+
+<script>
+var CURSOR;
+Math.lerp = (a, b, n) => (1 - n) * a + n * b;
+
+const getStyle = (el, attr) => {
+    try {
+        return window.getComputedStyle
+            ? window.getComputedStyle(el)[attr]
+            : el.currentStyle[attr];
+    } catch (e) {}
+    return "";
+};
+
+class Cursor {
+    constructor() {
+        this.pos = {curr: null, prev: null};
+        this.pt = [];
+        this.create();
+        this.init();
+        this.render();
+    }
+
+    move(left, top) {
+        this.cursor.style["left"] = `${left}px`;
+        this.cursor.style["top"] = `${top}px`;
+    }
+
+    create() {
+        if (!this.cursor) {
+            this.cursor = document.createElement("div");
+            this.cursor.id = "cursor";
+            this.cursor.classList.add("hidden");
+            document.body.append(this.cursor);
+        }
+
+        var el = document.getElementsByTagName('*');
+        for (let i = 0; i < el.length; i++)
+            if (getStyle(el[i], "cursor") == "pointer")
+                this.pt.push(el[i].outerHTML);
+
+        document.body.appendChild((this.scr = document.createElement("style")));
+        this.scr.innerHTML = `* {cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' width='8px' height='8px'><circle cx='4' cy='4' r='4' fill='%232ED8F1' opacity='.5'/></svg>") 4 4, auto !important}`;
+    }
+
+    refresh() {
+        this.scr.remove();
+        this.cursor.classList.remove("hover");
+        this.cursor.classList.remove("active");
+        this.pos = {curr: null, prev: null};
+        this.pt = [];
+        this.create();
+        this.init();
+        this.render();
+    }
+
+    init() {
+        document.onmouseover  = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.add("hover");
+        document.onmouseout   = e => this.pt.includes(e.target.outerHTML) && this.cursor.classList.remove("hover");
+        document.onmousemove  = e => {(this.pos.curr == null) && this.move(e.clientX - 8, e.clientY - 8); this.pos.curr = {x: e.clientX - 8, y: e.clientY - 8}; this.cursor.classList.remove("hidden");};
+        document.onmouseenter = e => this.cursor.classList.remove("hidden");
+        document.onmouseleave = e => this.cursor.classList.add("hidden");
+        document.onmousedown  = e => this.cursor.classList.add("active");
+        document.onmouseup    = e => this.cursor.classList.remove("active");
+    }
+
+    render() {
+        if (this.pos.prev) {
+            this.pos.prev.x = Math.lerp(this.pos.prev.x, this.pos.curr.x, 0.15);
+            this.pos.prev.y = Math.lerp(this.pos.prev.y, this.pos.curr.y, 0.15);
+            this.move(this.pos.prev.x, this.pos.prev.y);
+        } else {
+            this.pos.prev = this.pos.curr;
+        }
+        requestAnimationFrame(() => this.render());
+    }
+}
+
+(() => {
+    // 等待页面加载完成后初始化鼠标特效
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            CURSOR = new Cursor();
+        });
+    } else {
+        CURSOR = new Cursor();
+    }
+})();
+</script>
+
+
+
+
+<!-- One-time page loading animation (SessionStorage-based) -->
+<style>
+/* Loader container */
+#page-loader {
+    position: fixed;
+    inset: 0;
+    display: none; /* default hidden; will show only on first visit of session */
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    background: var(--body-background, #f5f5fa);
+}
+
+/* Fade-out animation when finishing */
+@keyframes loaderFadeOut {
+    0% { opacity: 1; transform: scale(1); }
+    60% { opacity: 0.35; transform: scale(1.06); }
+    100% { opacity: 0; transform: scale(1.1); }
+}
+
+#page-loader.is-fading-out {
+    animation: loaderFadeOut 1200ms cubic-bezier(.22,.61,.36,1) forwards;
+    will-change: opacity, transform;
+}
+
+/* Additional visual softening of spinner during fade */
+#page-loader.is-fading-out .yin-yang {
+    opacity: 0.25;
+    transition: opacity 800ms ease;
+}
+
+/* From Uiverse.io by fthisilak — swift-rattlesnake-18 (yin-yang) */
+.yin-yang-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+.yin-yang {
+    /* Scalable size */
+    --yin-size: 280px; /* increased size */
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, white 50%, black 50%);
+    animation: rotate 4s linear infinite;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.3s ease;
+}
+.yin-yang { width: var(--yin-size); height: var(--yin-size); }
+.yin-yang::before,
+.yin-yang::after {
+    content: "";
+    position: absolute;
+    width: calc(var(--yin-size) / 2);
+    height: calc(var(--yin-size) / 2);
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.yin-yang::before {
+    top: 0;
+    background: black;
+}
+.yin-yang::after {
+    bottom: 0;
+    background: white;
+}
+.yin-yang:hover {
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+}
+.dot {
+    position: absolute;
+    width: calc(var(--yin-size) * 0.15);
+    height: calc(var(--yin-size) * 0.15);
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    animation: pulse 4s ease-in-out infinite;
+}
+.dot.white { background: white; top: calc(var(--yin-size) * 0.25); }
+.dot.black { background: black; bottom: calc(var(--yin-size) * 0.25); }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.1); } }
+
+/* Dark scheme background harmony */
+[data-scheme="dark"] #page-loader {
+    background: var(--body-background, #0f1115);
+}
+</style>
+
+<div id="page-loader" aria-hidden="true">
+    <!-- From Uiverse.io by fthisilak -->
+    <div class="yin-yang-loader">
+        <div class="yin-yang" role="status" aria-label="Loading">
+            <div class="dot white"></div>
+            <div class="dot black"></div>
+        </div>
+    </div>
+    <!-- /UIverse -->
+</div>
+
+<script>
+// Display loading animation only on first page load within the session
+(function initSessionLoadingOnce() {
+    try {
+        var hasVisited = sessionStorage.getItem('visited');
+        var loaderEl = document.getElementById('page-loader');
+        if (!loaderEl) return;
+
+        if (!hasVisited) {
+            // First visit in this browser tab session: show loader until full load
+            loaderEl.style.display = 'flex';
+
+            // When page is fully loaded, fade out then hide
+            var onFadeEnd = function() {
+                loaderEl.style.display = 'none';
+                loaderEl.removeEventListener('animationend', onFadeEnd);
+            };
+            var finish = function() {
+                if (!loaderEl) return;
+                loaderEl.addEventListener('animationend', onFadeEnd, { once: true });
+                loaderEl.classList.add('is-fading-out');
+                sessionStorage.setItem('visited', 'true');
+            };
+
+            if (document.readyState === 'complete') {
+                // If already loaded
+                finish();
+            } else {
+                window.addEventListener('load', finish, { once: true });
+            }
+        } else {
+            // Subsequent navigations in the same tab: keep loader hidden
+            loaderEl.style.display = 'none';
+        }
+    } catch (e) {
+        // Fallback: never block page if sessionStorage is unavailable
+        var el = document.getElementById('page-loader');
+        if (el) el.style.display = 'none';
+    }
+})();
+</script>

@@ -1,0 +1,17 @@
+/* Match the reference cards while retaining existing sizes and grid settings. */
+body.article-page.page-links .article-list--compact.links:not(.links--friends) article {
+    border-radius: 16px;
+}
+
+@media (min-width: 1024px) {
+    body.article-page.page-links .article-list--compact.links:not(.links--friends) article,
+    body.article-page.page-links .article-list--compact.links:not(.links--friends) article:hover {
+        border-color: transparent;
+        box-shadow: var(--shadow-l2);
+    }
+}
+
+body.article-page.page-links .article-list--compact.links .article-title {
+    font-weight: 600 !important;
+    font-synthesis: none;
+}

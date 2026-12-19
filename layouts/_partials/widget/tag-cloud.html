@@ -1,0 +1,21 @@
+{{- $context := .Context -}}
+{{- $limit := default 10 .Params.limit -}}
+<section class="widget tagCloud">
+    <div class="widget-icon">
+        {{ partial "helper/icon" "tag" }}
+    </div>
+    <h2 class="widget-title section-title">{{ T "widget.tagCloud.title" }}</h2>
+
+    {{- /* 使用统一的颜色 class（tag-color-0~3），与文章标签保持一致 */ -}}
+    {{- $allTags := $context.Site.Taxonomies.tags.ByCount -}}
+    {{- $colorClasses := slice "tag-color-0" "tag-color-1" "tag-color-2" "tag-color-3" -}}
+
+    <div class="tagCloud-tags">
+        {{- range $i, $term := first $limit $allTags }}
+            {{- $class := index $colorClasses (mod $i (len $colorClasses)) -}}
+            <a href="{{ $term.Page.RelPermalink }}" class="{{ $class }}">
+                {{ $term.Page.Title }}
+            </a>
+        {{- end }}
+    </div>
+</section>

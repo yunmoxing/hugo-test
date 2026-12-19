@@ -1,0 +1,13 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $class := printf "alert-%s" $type -}}
+
+<div class="{{ $class }}">
+  <blockquote class="quote-center">
+    {{- $content := .Inner | markdownify -}}
+    {{- if not (strings.HasPrefix $content "<p>") -}}
+      {{- printf "<p>%s</p>" $content | safeHTML -}}
+    {{- else -}}
+      {{- $content -}}
+    {{- end -}}
+  </blockquote>
+</div>

@@ -1,0 +1,15 @@
+<div class="software-card">
+    <div class="software-icon">
+        <span class="icon-emoji">{{ .icon }}</span>
+    </div>
+    <div class="software-content">
+        <h3 class="software-title">{{ .title }}</h3>
+        <p class="software-description">{{ .description }}</p>
+        <div class="software-tags">
+            {{ range .platforms }}
+                <span class="platform-tag">{{ . }}</span>
+            {{ end }}
+            <span class="status-tag status-{{ .statusColor }}">{{ .status }}</span>
+        </div>
+    </div>
+</div>

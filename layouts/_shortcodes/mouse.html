@@ -1,0 +1,10 @@
+{{- $button := .Get "button" | default "left" -}}
+{{- $text := .Get "text" | default "" -}}
+{{- $size := .Get "size" | default "normal" -}}
+
+<span class="mouse-container mouse-size-{{ $size }}">
+  <img src="/img/shubiao.png" alt="鼠标" class="mouse-icon" />
+  {{- if $text -}}
+    <span class="mouse-text">{{ $text }}</span>
+  {{- end -}}
+</span>

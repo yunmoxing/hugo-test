@@ -1,0 +1,35 @@
+//---------------缩小归档页的分类卡片尺寸---------------
+.subsection-list {
+    /* 允许卡片放大时超出容器边界而不被裁切 */
+    overflow: visible;
+
+    .article-list--tile {
+        display: flex;
+        flex-wrap: nowrap; // 不换行，横向排列
+        gap: 18px; // 卡片间距
+        padding-bottom: 8px;
+        padding-top: 12px; // 整体下移，缩放不溢出
+        /* 放大时也不裁切左右和上下的溢出内容 */
+        overflow: visible;
+        padding-left: 0; // 保持左对齐
+
+        article {
+            width: 250px; // 调小卡片宽度
+            height: 150px; // 调小高度，更接近示例
+            margin-right: 0;
+            margin-bottom: 0;
+            flex: 0 0 auto; // 固定宽度，参与横向滚动
+            border-radius: 12px; // 缩小圆角
+            overflow: hidden; // 保证圆角裁剪
+
+            .article-title {
+                margin: 0;
+                font-size: 1.8rem;
+            }
+
+            .article-details {
+                padding: 20px;
+            }
+        }
+    }
+}

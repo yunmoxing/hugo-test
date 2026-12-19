@@ -1,0 +1,24 @@
+{{- $context := .Context -}}
+{{- $limit := default 10 .Params.limit -}}
+<section class="widget tagCloud">
+    <div class="widget-icon">
+        {{ partial "helper/icon" "categories" }}
+    </div>
+    <h2 class="widget-title section-title">{{ T "widget.categoriesCloud.title" }}</h2>
+
+    <div class="tagCloud-tags">
+        {{- range first $limit $context.Site.Taxonomies.categories.ByCount }}
+            {{- $page := .Page -}}
+            {{- $title := $page.Title -}}
+            {{- $isLong := ge (strings.RuneCount $title) 2 -}}
+            <a
+                href="{{ $page.RelPermalink }}"
+                class="font_size_{{ .Count }}{{ if $isLong }} tag-long{{ end }}"
+                style="--tag-color: {{ with $page.Params.style.background }}{{ . }}{{ else }}#ff9aa2{{ end }};"
+            >
+                {{ $title }}
+            </a>
+        {{- end }}
+    </div>
+</section>
+

@@ -1,0 +1,33 @@
+<div class="apps-card">
+    <div class="apps-status-top-right">
+        {{ if eq .mianfei "免费" }}
+            <span class="status-tag status-green">{{ .mianfei }}</span>
+        {{ else if eq .fufei "付费" }}
+            <span class="status-tag status-blue">{{ .fufei }}</span>
+        {{ else if eq .kaiyuan "开源" }}
+            <span class="status-tag status-purple">{{ .kaiyuan }}</span>
+        {{ else if eq .pojie "破解" }}
+            <span class="status-tag status-red">{{ .pojie }}</span>
+        {{ else }}
+            <span class="status-tag status-blue">{{ .mianfei }}</span>
+        {{ end }}
+    </div>
+    <div class="apps-icon{{ if .hasBackground }} has-background{{ end }}">
+        <img src="{{ .image }}" alt="{{ .title }}" loading="lazy">
+    </div>
+    <div class="apps-content">
+        <h3 class="apps-title">
+            <a href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+        </h3>
+        <div class="apps-tags">
+            {{ if .win }}<span class="platform-tag">{{ .win }}</span>{{ end }}
+            {{ if .macos }}<span class="platform-tag">{{ .macos }}</span>{{ end }}
+            {{ if .ios }}<span class="platform-tag">{{ .ios }}</span>{{ end }}
+            {{ if .android }}<span class="platform-tag">{{ .android }}</span>{{ end }}
+        </div>
+    </div>
+    
+    <div class="apps-hover-overlay">
+        <p class="apps-description">{{ .info }}</p>
+    </div>
+</div>

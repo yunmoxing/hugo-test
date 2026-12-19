@@ -1,0 +1,33 @@
+{{- if and .Site.Params.reward.enabled (eq .Type "post") -}}
+<div class="post-reward">
+    <input id="reward" type="checkbox" style="display: none;">
+    <label class="cssbuttons-io-button" for="reward">
+        支持一下
+        <div class="icon">
+            <svg
+                height="24"
+                width="24"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path d="M0 0h24v24H0z" fill="none"></path>
+                <path
+                    d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
+                    fill="currentColor"
+                ></path>
+            </svg>
+        </div>
+    </label>
+    <div class="qr-code">
+        <div class="qr-code-image">
+            <span>微信</span>
+            <img src="{{ .Site.Params.reward.wechat }}" alt="微信支付二维码">
+        </div>
+        <div class="qr-code-image">
+            <span>支付宝</span>
+            <img src="{{ .Site.Params.reward.alipay }}" alt="支付宝支付二维码">
+        </div>
+    </div>
+</div>
+{{- end -}}
+

@@ -1,0 +1,61 @@
+{{/*
+    Supports two front matter formats:
+    1) linkGroups: [ { title: "分组名", items: [link, link] }, ... ]
+    2) links: [ { group: "分组名", ... }, ... ] (fallback)
+*/}}
+
+{{- $groups := slice -}}
+{{- with .Params.linkGroups -}}
+  {{- range . -}}
+    {{- $groups = $groups | append (dict "title" .title "items" .items) -}}
+  {{- end -}}
+{{- else -}}
+  {{- /* build groups from flat links by group field */ -}}
+  {{- $byGroup := dict -}}
+  {{- range .Params.links -}}
+    {{- $g := default "" .group -}}
+    {{- $list := (index $byGroup $g) | default (slice) -}}
+    {{- $list = $list | append . -}}
+    {{- $byGroup = merge $byGroup (dict $g $list) -}}
+  {{- end -}}
+  {{- range $name, $items := $byGroup -}}
+    {{- $groups = $groups | append (dict "title" $name "items" $items) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $groups -}}
+  {{- $groupClass := "" -}}
+  {{- if eq .title "友链" -}}
+    {{- $groupClass = " links--friends" -}}
+  {{- end -}}
+  {{- if .title }}<h2 class="links-group">{{ .title }}</h2>{{ end -}}
+  <div class="article-list--compact links{{ $groupClass }}"{{ with .title }} data-group="{{ . }}"{{ end }}>
+    {{- range .items -}}
+      <article>
+        <a href="{{ .website }}" target="_blank" rel="noopener">
+          <div class="article-details">
+            <h3 class="article-title">{{- .title -}}</h3>
+            <footer class="article-time">
+              {{ with .description }}
+                {{ . }}
+              {{ else }}
+                {{ .website }}
+              {{ end }}
+            </footer>
+          </div>
+          {{ with .image }}
+            {{ $permalink := . }}
+            {{ with ($.Resources.GetMatch (printf "%s" (. | safeURL))) }}
+              {{ $permalink = .RelPermalink }}
+            {{ end }}
+            <div class="article-image">
+              <img src="{{ $permalink }}" loading="lazy">
+            </div>
+          {{ end }}
+        </a>
+      </article>
+    {{- end -}}
+  </div>
+{{- end -}}
+
+

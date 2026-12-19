@@ -1,0 +1,52 @@
+{{- $date := .Get "date" -}} {{- $title := .Get "title" -}} {{- $description := .Get "description" -}} {{- $tags := .Get "tags" -}}{{- $url := .Get "url" -}}
+{{- $urlLower := lower $url -}}
+{{- $isImage := or (hasSuffix $urlLower ".png") (hasSuffix $urlLower ".jpg") (hasSuffix $urlLower ".jpeg") (hasSuffix $urlLower ".gif") (hasSuffix $urlLower ".webp") (hasSuffix $urlLower ".svg") -}}
+{{- $isVideo := or (hasSuffix $urlLower ".mp4") (hasSuffix $urlLower ".webm") (hasSuffix $urlLower ".ogg") -}}
+{{- $isExternal := or (hasPrefix $urlLower "http://") (hasPrefix $urlLower "https://") -}}
+
+<div class="timeline__row">
+    <div class="timeline__time">
+        <div class="timeline__time">{{ $date }}</div>
+        <div class="timeline__split-line"></div>
+    </div>
+    <div class="timeline__content">
+        <div class="timeline__tags">
+            {{- with split $tags ", " -}} {{- range . }}{{- if eq . "样式" }}
+            <span class="timeline__tag timeline__tag-style">{{ . }}</span> {{- else if eq . "文章" }}
+            <span class="timeline__tag timeline__tag-article">{{ . }}</span> {{- else if eq . "页面" }}
+            <span class="timeline__tag timeline__tag-page">{{ . }}</span> {{- else }}
+            <span class="timeline__tag">{{ . }}</span> {{- end }} {{- end }} {{- end }}
+        </div>
+        <!-- 支持：无 url / 本地页面或站内路径 / 外部网页链接 / 图片链接 -->
+        {{- /* 本地视频缺失时保留时间线条目，补齐文件后自动恢复链接。 */ -}}
+        {{- $missingVideo := and $isVideo (hasPrefix $url "/videos/") (not (fileExists (path.Join "static" $url))) -}}
+        {{- if and $url (not $missingVideo) -}}
+            {{- if $isImage -}}
+                <!-- 图片链接：不直接显示图片，点击标题以 fancybox（若引入）或直接打开图片 -->
+                <a href="{{ $url }}" data-fancybox="gallery" title="{{ $title }}">
+                    <div class="timeline__title">{{ $title }}</div>
+                </a>
+            {{- else if $isVideo -}}
+                <!-- 视频链接：不直接嵌入视频，生成一个隐藏的 figure.gallery-video 供 PhotoSwipe 使用 -->
+                <figure class="gallery-video" style="display:none;">
+                    <video data-video-src="{{ $url }}" width="640" height="360" controls poster="" ></video>
+                    <figcaption>{{ $title }}</figcaption>
+                </figure>
+                <a href="{{ $url }}" title="{{ $title }}">
+                    <div class="timeline__title">{{ $title }}</div>
+                </a>
+            {{- else -}}
+                <!-- 普通链接：外链在新标签打开 -->
+                <a href="{{ $url }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                    <div class="timeline__title">{{ $title }}</div>
+                </a>
+            {{- end -}}
+        {{- else -}}
+            <div class="timeline__title">{{ $title }}</div>
+        {{- end -}}
+        <!-- title 可点击，默认就是跳转时间轴所在页 -->
+        <div class="timeline__description">
+            {{ $description }}
+        </div>
+    </div>
+</div>

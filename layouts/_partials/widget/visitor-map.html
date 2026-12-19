@@ -1,0 +1,12 @@
+{{- $id := default "" .Params.id -}}
+{{- if $id -}}
+<section class="widget visitor-map">
+    <div class="widget-content">
+        <div class="visitor-globe-wrapper" style="width: 110px; height: 110px; margin: 0; overflow: hidden;">
+            <script type="text/javascript" id="mmvst_globe" src="//mapmyvisitors.com/globe.js?d={{ $id }}"></script>
+        </div>
+    </div>
+</section>
+{{- else -}}
+{{- warnf "visitor-map widget: params.id (MapMyVisitors 站点 ID) 必填，请在 hugo.yaml 的 widgets.homepage 中为 visitor-map 配置 params.id" -}}
+{{- end -}}
