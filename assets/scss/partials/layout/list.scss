@@ -1,7 +1,7 @@
 //---------------缩小归档页的分类卡片尺寸---------------
 .subsection-list {
-    /* 允许卡片放大时超出容器边界而不被裁切 */
-    overflow: visible;
+    /* 卡片只在列表内横向滚动，避免撑宽整页。 */
+    overflow-x: auto;
 
     .article-list--tile {
         display: flex;

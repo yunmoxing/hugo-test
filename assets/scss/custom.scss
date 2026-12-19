@@ -1,95 +1,30 @@
-//---------------------------------------------------
-// Stack主题默认布局 - 左右宽度平衡调整
-//---------------------------------------------------
-
-.container {
-  margin-left: auto;
-  margin-right: auto;
-
-  &.extended {
-    @include respond(md) {
-      max-width: 1024px;
-      /* 左右侧栏宽度保持一致 */
-      --left-sidebar-max-width: 25%;
-      --right-sidebar-max-width: 25%;
-    }
-
-    @include respond(lg) {
-      max-width: 1280px;
-      --left-sidebar-max-width: 22%;
-      --right-sidebar-max-width: 22%;
-    }
-
-    @include respond(xl) {
-      max-width: 1536px;
-      --left-sidebar-max-width: 20%;
-      --right-sidebar-max-width: 20%;
-    }
-  }
-
-  &.compact {
-    @include respond(md) {
-      /* compact 布局也保持左右平衡 */
-      --left-sidebar-max-width: 25%;
-      max-width: 768px;
-    }
-
-    @include respond(lg) {
-      max-width: 1024px;
-      --left-sidebar-max-width: 22%;
-    }
-
-    @include respond(xl) {
-      max-width: 1280px;
-    }
-  }
-}
-
-/* 主内容区域布局调整 */
-main.main {
-  /* 移除居中对齐，让内容自然流动 */
-  max-width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-
-  @include respond(lg) {
-    max-width: 100% !important;
-  }
-
-  @include respond(xl) {
-    max-width: 100% !important;
-  }
-}
-
-/* 确保文章页面的主内容区域也使用正确的布局 */
-.article-page main.main {
-  max-width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-
-//---------------------------------------------------
-// 主要内容区域间距调整
-//---------------------------------------------------
-
+// Stack 4: reserve the navigation width, then give remaining space to the article.
 .main-container {
-  min-height: 100vh;
-  align-items: flex-start;
-  padding: 0 20px;
-  gap: calc(var(--section-separation) * 1.5);
-  padding-top: var(--main-top-padding);
+  padding-inline: 20px;
 
   @include respond(md) {
-    padding: 0 40px;
-    gap: calc(var(--section-separation) * 1.8);
+    padding-inline: 28px;
+    column-gap: 24px;
+    --menu-icon-separation: 20px;
+    &.compact, &.extended {
+      --left-sidebar-max-width: 200px;
+    }
   }
 
   @include respond(lg) {
-    padding: 0 50px;
-    gap: calc(var(--section-separation) * 2);
+    padding-inline: clamp(28px, 3vw, 50px);
+    column-gap: clamp(24px, 2.4vw, 36px);
+    --menu-icon-separation: 26px;
+
+    &.extended {
+      --left-sidebar-max-width: clamp(204px, 15vw, 228px);
+      --right-sidebar-max-width: clamp(224px, 19vw, 280px);
+    }
+    &.compact {
+      --left-sidebar-max-width: 220px;
+    }
   }
 }
-
 
 //---------------------------------------------------
 // 修复Blog文字被截断的问题

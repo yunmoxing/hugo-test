@@ -2,7 +2,7 @@
 @import "wenkai-faces";
 
 :root {
-  --base-font-family: "LXGW WenKai", "WenKai Han", "KaiTi", "STKaiti", var(--zh-font-family), sans-serif;
+  --base-font-family: "LXGW WenKai", "WenKai Han", "KaiTi", "STKaiti", var(--sys-font-family, system-ui), sans-serif;
   --article-font-family: var(--base-font-family);
   --code-font-family: "LXGW WenKai Mono", "Cascadia Mono", Consolas, "LXGW WenKai", "WenKai Han", monospace;
   --article-font-size: 1.7rem;
@@ -23,6 +23,10 @@
 }
 
 // 不用全局 * 覆盖图标、数学公式、表情和代码内部的高亮元素。
+button, input, textarea, select {
+  font-family: var(--base-font-family);
+}
+
 body {
   font-synthesis-weight: none;
 }
