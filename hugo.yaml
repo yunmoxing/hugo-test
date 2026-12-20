@@ -73,7 +73,7 @@ params:
         wordCount: true
         license:
             enabled: true
-            default: Licensed under CC BY-NC-SA 4.0
+            default: 根据 CC BY-NC-SA 4.0 协议授权
 
     comments:
         enabled: true

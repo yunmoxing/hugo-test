@@ -13,7 +13,7 @@
 
   @include respond(lg) {
     padding-inline: clamp(28px, 3vw, 50px);
-    column-gap: clamp(24px, 2.4vw, 36px);
+    column-gap: clamp(48px, 4vw, 60px);
     --menu-icon-separation: 26px;
 
     &.extended {
@@ -22,6 +22,36 @@
     }
     &.compact {
       --left-sidebar-max-width: 220px;
+    }
+  }
+}
+
+// Keep the arrows at both ends without stretching the page numbers.
+.pagination {
+  .page-link:not(:first-child):not(:last-child) {
+    flex: 0 1 72px;
+    min-width: 32px;
+  }
+
+  .page-link:last-child { margin-inline-start: auto; }
+  .page-link.current { font-synthesis-weight: auto; }
+}
+
+.article-footer {
+  .article-copyright, .article-lastmod {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    color: var(--card-text-color-secondary);
+    font-size: 1.4rem;
+    line-height: 1.6;
+
+    svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.5;
     }
   }
 }

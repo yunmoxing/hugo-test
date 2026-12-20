@@ -57,7 +57,10 @@
         display: none;
         position: fixed;
         bottom: 30px;
-        left: 1220px; /* 修改为left: 20px，使按钮距离左侧20px */
+        translate: -50% 0;
+        padding: 0;
+        border: 0;
+        background-color: transparent;
         z-index: 99;
         cursor: pointer;
         width: 30px;
@@ -75,51 +78,32 @@
 
 <!-- 模块：返回顶部按钮 初始化与滚动显示逻辑 -->
 <script>
-    /**
-     * 滚动回顶部初始化
-     */
-    function initScrollTop() {
-        let rightSideBar = document.querySelector(".right-sidebar");
-        if (!rightSideBar) {
-            return;
+    document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main.main');
+        const sidebar = document.querySelector('.right-sidebar');
+        if (!main || !sidebar) return;
+
+        const btn = document.createElement('button');
+        btn.id = 'backTopBtn';
+        btn.type = 'button';
+        btn.setAttribute('aria-label', '返回顶部');
+        sidebar.appendChild(btn);
+        btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Use actual column boundaries, including on centered ultrawide layouts.
+        function positionButton() {
+            const start = main.getBoundingClientRect().right;
+            const end = sidebar.getBoundingClientRect().left;
+            btn.style.left = (start + end) / 2 + 'px';
         }
-        // 添加返回顶部按钮到右侧边栏
-        let btn = document.createElement("div");
-        btn.id = "backTopBtn";
-        btn.onclick = backToTop
-        rightSideBar.appendChild(btn)
-        // 滚动监听 - 使用addEventListener避免覆盖其他监听器
-        window.addEventListener('scroll', function() {
-            // 当网页向下滑动 20px 出现"返回顶部" 按钮
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                btn.style.display = "block";
-            } else {
-                btn.style.display = "none";
-            }
-        });
-    }
-
-    /**
-     * 返回顶部
-     */
-    function backToTop(){
-        window.scrollTo({ top: 0, behavior: "smooth" })
-    }
-
-    // 等待页面加载完成后再初始化
-    document.addEventListener('DOMContentLoaded', function() {
-        initScrollTop();
-        
-        // 调试：检查颜色切换按钮是否存在
-        setTimeout(function() {
-            const darkModeToggle = document.getElementById('dark-mode-toggle');
-            if (darkModeToggle) {
-                console.log('颜色切换按钮找到:', darkModeToggle);
-                console.log('按钮点击事件监听器数量:', darkModeToggle.onclick ? 1 : 0);
-            } else {
-                console.warn('颜色切换按钮未找到');
-            }
-        }, 1000);
+        function updateVisibility() {
+            btn.style.display = window.scrollY > 20 ? 'block' : 'none';
+        }
+        new ResizeObserver(positionButton).observe(main);
+        window.addEventListener('resize', positionButton);
+        window.addEventListener('scroll', updateVisibility, { passive: true });
+        positionButton();
+        updateVisibility();
     });
 </script>
 
