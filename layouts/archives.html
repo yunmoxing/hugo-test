@@ -1,33 +1,35 @@
 {{ define "body-class" }}template-archives{{ end }}
+{{ define "head" }}
+    {{- with (site.GetPage "/page/search").OutputFormats.Get "json" -}}
+        <link rel="preload" href="{{ .RelPermalink }}" as="fetch" crossorigin="anonymous">
+    {{- end -}}
+{{ end }}
 {{ define "main" }}
+<form role="search" onsubmit="event.preventDefault()" action="{{ .RelPermalink }}" class="search-form"{{ with (site.GetPage "/page/search").OutputFormats.Get "json" }} data-json="{{ .RelPermalink }}"{{- end }}>
+    <p>
+        <label for="archive-keyword">{{ T "search.title" }}</label>
+        <input id="archive-keyword" name="keyword" placeholder="{{ T `search.placeholder` }}" />
+    </p>
+
+    <button title="{{ T `search.title` }}">
+        {{ partial "helper/icon" "search" }}
+    </button>
+</form>
+
+<div class="search-result hidden" aria-live="polite">
+    <h3 class="search-result--title section-title"></h3>
+    <div class="search-result--list article-list--compact"></div>
+</div>
+
+<script>
+    window.searchResultTitleTemplate = "{{ T `search.resultTitle` }}"
+</script>
+
+{{- $opts := dict "minify" hugo.IsProduction "JSXFactory" "createElement" -}}
+{{- $searchScript := resources.Get "ts/search.tsx" | js.Build $opts -}}
+<script type="text/javascript" src="{{ $searchScript.RelPermalink }}" defer></script>
+
     <header>
-        {{ with site.GetPage "/page/search" }}
-        <h2 class="section-title"><label for="archive-keyword">{{ T "search.title" }}</label></h2>
-        <form class="search-form widget archive-search" role="search" action="{{ $.RelPermalink }}" method="get" data-json="{{ (.OutputFormats.Get "json").RelPermalink }}">
-            <p>
-                <input id="archive-keyword" type="search" name="keyword" required placeholder="{{ T "search.placeholder" }}" />
-                <button type="submit" aria-label="{{ T "search.title" }}">{{ partial "helper/icon" "search" }}</button>
-            </p>
-        </form>
-        <script>
-            document.querySelector(".archive-search").addEventListener("submit", function (event) {
-                event.preventDefault();
-                this.elements.keyword.dispatchEvent(new Event("input"));
-            });
-        </script>
-        <div class="search-result hidden" aria-live="polite" style="margin-bottom: 3.5rem">
-            <h3 class="search-result--title section-title"></h3>
-            <div class="search-result--list article-list--compact"></div>
-        </div>
-
-        <script>
-            window.searchResultTitleTemplate = "{{ T `search.resultTitle` }}"
-        </script>
-
-        {{- $opts := dict "minify" hugo.IsProduction "JSXFactory" "createElement" -}}
-        {{- $searchScript := resources.Get "ts/search.tsx" | js.Build $opts -}}
-        <script type="text/javascript" src="{{ $searchScript.RelPermalink }}" defer></script>
-        {{ end }}
         {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
         {{- $terms := $taxonomy.Pages -}}
         {{ if $terms }}
