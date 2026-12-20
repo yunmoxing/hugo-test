@@ -2,9 +2,12 @@
 {{ define "main" }}
     <header>
         {{ with site.GetPage "/page/search" }}
-        <form class="archive-search" role="search" action="{{ .RelPermalink }}" method="get">
-            <input type="search" name="keyword" required aria-label="{{ T "search.title" }}" placeholder="搜索文章…" />
-            <button type="submit" aria-label="{{ T "search.title" }}">{{ partial "helper/icon" "search" }}</button>
+        <h2 class="section-title"><label for="archive-keyword">{{ T "search.title" }}</label></h2>
+        <form class="search-form widget archive-search" role="search" action="{{ .RelPermalink }}" method="get">
+            <p>
+                <input id="archive-keyword" type="search" name="keyword" required placeholder="{{ T "search.placeholder" }}" />
+                <button type="submit" aria-label="{{ T "search.title" }}">{{ partial "helper/icon" "search" }}</button>
+            </p>
         </form>
         {{ end }}
         {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
