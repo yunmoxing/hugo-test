@@ -170,9 +170,9 @@ params:
             - type: categories
               params:
                   limit: 10
-            - type: visitor-map
-              params:
-                  id: "DrZCdgD30GZXDV6ZJruDVoXd1NOJ4hsEbSpO7ihr-d8"   # MapMyVisitors 站点 ID,见 https://mapmyvisitors.com
+            # - type: visitor-map
+            #   params:
+            #       id: "DrZCdgD30GZXDV6ZJruDVoXd1NOJ4hsEbSpO7ihr-d8"   # MapMyVisitors 站点 ID,见 https://mapmyvisitors.com
             # - type: tag-cloud
             #   params:
             #       limit: 10
