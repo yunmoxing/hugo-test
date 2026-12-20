@@ -815,35 +815,45 @@ body.article-page.page-links .article-list--compact.links.links--friends .articl
 //---------------------------------------------------
 /* 仅列表/卡片（未进入文章）时保留标题悬停下划线；进入文章阅读后无下划线 */
 article a .article-title,
-.article-list .article-details .article-title,
-.article-list--compact .article-details .article-title,
-.article-list--tile .article-details .article-title {
+.article-list .article-details .article-title {
   display: inline-block;
-  width: fit-content; /* 防止在 flex 等布局中被拉伸，下划线才能与文字等长 */
+  width: fit-content;
   max-width: 100%;
   position: relative;
-  padding-bottom: 0.35em; /* 下划线与文字底部留出间距 */
+  padding-bottom: .35em;
+  transition: color .28s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: .23em;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .28s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &::after { transition: none; }
+  }
 }
-article a .article-title::after,
-.article-list .article-details .article-title::after,
-.article-list--compact .article-details .article-title::after,
-.article-list--tile .article-details .article-title::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 0;
-  height: 3px;
-  background: currentColor;
-  border-radius: 2px;
-  transform: translateX(-50%);
-  transition: width 0.25s ease;
+
+.article-list .article-details .article-title a {
+  color: inherit;
+  transition: none;
 }
-article a:hover .article-title::after,
-.article-list article:hover .article-details .article-title::after,
-.article-list--compact a:hover .article-details .article-title::after,
-.article-list--tile a:hover .article-details .article-title::after {
-  width: 100%; /* 与标题等长 */
+
+article a:is(:hover, :focus-visible) .article-title,
+.article-list article:is(:hover, :focus-within) .article-details .article-title {
+  color: #87CEEB;
+
+  &::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 /* 单篇文章页标题：进入文章阅读后不再显示下划线 */
 .article-page .article-details .article-title::after,
