@@ -829,15 +829,17 @@ article a .article-title,
     left: 0;
     bottom: .23em;
     width: 100%;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform .28s ease;
+    height: 2px;
+    background: #87CEEB;
+    clip-path: inset(0 100% 0 0);
+    transform: none;
+    transform-origin: left;
+    transition: clip-path .28s ease;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &, &::after { transition: none; }
+    & { transition: none; }
+    &::after { transition: none; }
   }
 }
 
@@ -851,8 +853,7 @@ article a:is(:hover, :focus-visible) .article-title,
   color: #87CEEB;
 
   &::after {
-    transform: scaleX(1);
-    transform-origin: left;
+    clip-path: inset(0 0 0 0);
   }
 }
 /* 单篇文章页标题：进入文章阅读后不再显示下划线 */
