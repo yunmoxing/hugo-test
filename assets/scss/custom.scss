@@ -413,10 +413,90 @@ body.template-archives .subsection-list .article-list--tile {
   margin-left: 0;
 }
 
-/* 去除 Archive 页面分类卡片图片上的默认遮罩 */
+/* 归档分类采用图片与色卡分层展示 */
+body.template-archives .subsection-list .article-list--tile {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 540px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.template-archives .subsection-list .article-list--tile article {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+  transition: transform .22s ease, box-shadow .22s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgb(40 70 90 / 13%);
+  }
+}
+
+body.template-archives .subsection-list .article-list--tile article > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: transparent;
+}
+
+body.template-archives .subsection-list .article-list--tile .article-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+}
+
+body.template-archives .subsection-list .article-list--tile .article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.template-archives .subsection-list .article-list--tile article .article-details,
 body.template-archives .subsection-list .article-list--tile article.has-image .article-details {
-  background: transparent !important;
-  background-color: transparent !important;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 68px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--category-swatch, #87CEEB) !important;
+  background-image: none !important;
+  text-align: center;
+}
+
+body.template-archives .subsection-list .article-list--tile .article-title {
+  margin: 0;
+  padding: 0;
+  color: var(--category-swatch-text, #25313a);
+  font-size: 1.4rem !important;
+  font-weight: 600;
+  text-shadow: none;
+  transition: color .25s ease;
+
+  &::after { display: none; }
+}
+
+body.template-archives .subsection-list .article-list--tile article:hover .article-title {
+  color: var(--category-swatch-hover, #fff);
 }
 
 //---------------------------------------------------

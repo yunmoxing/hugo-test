@@ -36,8 +36,22 @@
         <h2 class="section-title">{{ T "widget.categoriesCloud.title" }}</h2>
         <div class="subsection-list">
             <div class="article-list--tile">
-                {{ range $terms }}
-                    {{ partial "article-list/tile" (dict "context" . "size" "250x150" "Type" "taxonomy") }}
+                {{ $swatches := slice "#ff999f" "#ffcf80" "#a8c8ff" "#9ee8c0" "#b6a4f4" "#83d9dc" }}
+                {{ range $index, $term := $terms }}
+                    {{ $palette := index $swatches (mod $index (len $swatches)) }}
+                    {{ $image := partial "helper/image" (dict "Image" $term.Params.image "Resources" $term.Resources "Context" $term) }}
+                    <article class="archive-category-swatch" style="--category-swatch: {{ $palette }}; --category-swatch-text: #25313a; --category-swatch-hover: #24343b;">
+                        <a href="{{ $term.RelPermalink }}">
+                            {{ if $image }}
+                            <div class="article-image">
+                                {{ partial "helper/thumbnail-image" (dict "Resource" $image.Resource "Width" 500 "Height" 250 "Resize" $term.Site.Params.ImageProcessing.Thumbnail.Enabled "Attributes" (dict "src" $image.Permalink "alt" (printf "Category %s" $term.Title) "loading" "lazy" "width" $image.Width "height" $image.Height)) }}
+                            </div>
+                            {{ end }}
+                            <div class="article-details">
+                                <h2 class="article-title">{{ $term.Title }}</h2>
+                            </div>
+                        </a>
+                    </article>
                 {{ end }}
             </div>
         </div>

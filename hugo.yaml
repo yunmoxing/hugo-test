@@ -167,9 +167,6 @@ params:
             # - type: search
             - type: clock
             - type: heatmap
-            - type: categories
-              params:
-                  limit: 10
             # - type: visitor-map
             #   params:
             #       id: "DrZCdgD30GZXDV6ZJruDVoXd1NOJ4hsEbSpO7ihr-d8"   # MapMyVisitors 站点 ID,见 https://mapmyvisitors.com
