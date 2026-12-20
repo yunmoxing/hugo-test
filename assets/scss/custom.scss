@@ -404,6 +404,40 @@ body.template-archives .tagCloud .tagCloud-tags .tag-count {
 }
 
 /* 归档页分类卡片左移一点，与内容边界对齐 */
+.archive-search {
+  display: flex;
+  width: 100%;
+  margin: 0 0 12px;
+  border-radius: 14px;
+  background: var(--card-background);
+  color: var(--card-text-color-main);
+  box-shadow: var(--shadow-l1);
+
+  &:focus-within { outline: 2px solid var(--accent-color); }
+
+  input, button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font-size: 16px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px;
+    outline: none;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+    cursor: pointer;
+  }
+}
+
 body.template-archives .subsection-list {
   margin-left: 0;
   padding-left: 0;

@@ -1,7 +1,12 @@
 {{ define "body-class" }}template-archives{{ end }}
 {{ define "main" }}
-    {{ partial "widget/search" (dict "Context" . "OutputFormats" .OutputFormats) }}
     <header>
+        {{ with site.GetPage "/page/search" }}
+        <form class="archive-search" role="search" action="{{ .RelPermalink }}" method="get">
+            <input type="search" name="keyword" required aria-label="{{ T "search.title" }}" placeholder="搜索文章…" />
+            <button type="submit" aria-label="{{ T "search.title" }}">{{ partial "helper/icon" "search" }}</button>
+        </form>
+        {{ end }}
         {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
         {{- $terms := $taxonomy.Pages -}}
         {{ if $terms }}
