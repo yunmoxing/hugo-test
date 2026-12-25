@@ -31,25 +31,25 @@
 
     <header>
         {{- $taxonomy := $.Site.GetPage "taxonomyTerm" "categories" -}}
-        {{- $terms := $taxonomy.Pages -}}
+        {{- $terms := sort $taxonomy.Pages "Weight" -}}
         {{ if $terms }}
         <h2 class="section-title">{{ T "widget.categoriesCloud.title" }}</h2>
         <div class="subsection-list">
             <div class="article-list--tile">
-                {{ $swatches := slice "#ff999f" "#ffcf80" "#a8c8ff" "#9ee8c0" "#b6a4f4" "#83d9dc" }}
+                {{ $swatches := slice "#ef8b93" "#efc07a" "#8eb4ef" "#7dcea6" "#b6a4f4" "#83d9dc" }}
                 {{ range $index, $term := $terms }}
                     {{ $palette := index $swatches (mod $index (len $swatches)) }}
-                    {{ $image := partial "helper/image" (dict "Image" $term.Params.image "Resources" $term.Resources "Context" $term) }}
-                    <article class="archive-category-swatch" style="--category-swatch: {{ $palette }}; --category-swatch-text: #25313a; --category-swatch-hover: #24343b;">
+                    {{ with $term.Params.style.background }}{{ $palette = . }}{{ end }}
+                    <article class="archive-category-swatch" style="--category-swatch: {{ $palette }};">
                         <a href="{{ $term.RelPermalink }}">
-                            {{ if $image }}
-                            <div class="article-image">
-                                {{ partial "helper/thumbnail-image" (dict "Resource" $image.Resource "Width" 500 "Height" 250 "Resize" $term.Site.Params.ImageProcessing.Thumbnail.Enabled "Attributes" (dict "src" $image.Permalink "alt" (printf "Category %s" $term.Title) "loading" "lazy" "width" $image.Width "height" $image.Height)) }}
-                            </div>
-                            {{ end }}
-                            <div class="article-details">
+                            <span class="archive-category-swatch__index" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
+                            <div class="archive-category-swatch__body">
                                 <h2 class="article-title">{{ $term.Title }}</h2>
+                                {{ with $term.Description }}
+                                <p class="archive-category-swatch__desc">{{ . }}</p>
+                                {{ end }}
                             </div>
+                            <span class="archive-category-swatch__count">{{ len $term.Pages }} 篇</span>
                         </a>
                     </article>
                 {{ end }}
