@@ -314,6 +314,10 @@ body .icon-tabler-school:hover,
   background: var(--tag-color, #ff9aa2);
 }
 
+[data-scheme="dark"] .tagCloud .tagCloud-tags a::before {
+  background: color-mix(in srgb, var(--tag-color, #ff9aa2) 55%, #323538);
+}
+
 .tagCloud .tagCloud-tags a:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-l2);
@@ -431,13 +435,15 @@ body.template-archives .subsection-list .article-list--tile {
 
 body.template-archives .subsection-list .article-list--tile article.archive-category-swatch {
   --category-split: 55%;
+  --category-swatch-base: #fff;
+  --category-swatch-surface: var(--category-swatch, #8eb4ef);
   width: 100%;
   height: auto;
   min-height: 168px;
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid rgb(36 48 56 / 6%);
-  background: linear-gradient(90deg, #fff 0 var(--category-split), var(--category-swatch, #8eb4ef) var(--category-split) 100%);
+  background: linear-gradient(90deg, var(--category-swatch-base) 0 var(--category-split), var(--category-swatch-surface) var(--category-split) 100%);
   box-shadow: 0 8px 20px color-mix(in srgb, var(--category-swatch, #8eb4ef) 28%, transparent);
   transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
 
@@ -458,7 +464,7 @@ body.template-archives .subsection-list .article-list--tile article.archive-cate
   padding: 18px 20px 16px;
   overflow: hidden;
   border-radius: inherit;
-  background: linear-gradient(90deg, #fff 0 var(--category-split), var(--category-swatch, #8eb4ef) var(--category-split) 100%);
+  background: linear-gradient(90deg, var(--category-swatch-base) 0 var(--category-split), var(--category-swatch-surface) var(--category-split) 100%);
   color: #243038;
 }
 
@@ -525,33 +531,38 @@ body.template-archives .archive-category-swatch__count {
   line-height: 1.4;
 }
 
-[data-scheme="dark"] body.template-archives .subsection-list .article-list--tile article.archive-category-swatch > a {
-  color: #243038;
-}
-
-[data-scheme="dark"] body.template-archives .subsection-list .article-list--tile .archive-category-swatch .article-title {
-  color: #243038;
-}
-
-[data-scheme="dark"] body.template-archives .archive-category-swatch__desc {
-  color: rgb(36 48 56 / 84%);
-}
-
-[data-scheme="dark"] body.template-archives .archive-category-swatch__count {
-  color: #243038;
-}
-
-[data-scheme="dark"] body.template-archives .archive-category-swatch__index {
-  -webkit-text-stroke-color: rgb(36 48 56 / 48%);
-}
-
 [data-scheme="dark"] body.template-archives .subsection-list .article-list--tile article.archive-category-swatch {
+  --category-swatch-base: var(--card-background, #424242);
+  --category-swatch-surface: color-mix(in srgb, var(--category-swatch, #8eb4ef) 44%, #323538);
   border-color: rgb(255 255 255 / 8%);
   box-shadow: 0 10px 24px rgb(0 0 0 / 28%);
 }
 
 [data-scheme="dark"] body.template-archives .subsection-list .article-list--tile article.archive-category-swatch:hover {
-  box-shadow: 0 16px 30px rgb(0 0 0 / 36%);
+  --category-swatch-surface: color-mix(in srgb, var(--category-swatch, #8eb4ef) 52%, #34383d);
+  box-shadow: 0 16px 30px rgb(0 0 0 / 38%);
+}
+
+[data-scheme="dark"] body.template-archives .subsection-list .article-list--tile article.archive-category-swatch > a {
+  color: #d4d7dc;
+}
+
+[data-scheme="dark"] body.template-archives .subsection-list .article-list--tile .archive-category-swatch .article-title {
+  color: #d4d7dc;
+}
+
+[data-scheme="dark"] body.template-archives .archive-category-swatch__desc {
+  color: #a6acb4;
+}
+
+[data-scheme="dark"] body.template-archives .archive-category-swatch__count {
+  background: color-mix(in srgb, var(--category-swatch, #8eb4ef) 20%, #343638);
+  border-color: color-mix(in srgb, var(--category-swatch, #8eb4ef) 36%, transparent);
+  color: #cfd4db;
+}
+
+[data-scheme="dark"] body.template-archives .archive-category-swatch__index {
+  -webkit-text-stroke-color: rgb(255 255 255 / 38%);
 }
 
 //---------------------------------------------------
@@ -1675,9 +1686,20 @@ body.template-home .article-list article .article-time > div {
   }
 }
 
-/*文章标签圆角*/
+/*文章标签圆角 & 暗色模式分类色卡全局适配*/
 .article-category a, .article-tags a {
   border-radius: 11px;
+}
+
+.article-category a[style*="--category-badge-bg"] {
+  background-color: var(--category-badge-bg);
+  color: var(--category-badge-color, #243038);
+}
+
+[data-scheme="dark"] .article-category a[style*="--category-badge-bg"] {
+  background-color: color-mix(in srgb, var(--category-badge-bg) 42%, #323538);
+  color: #d8dce2;
+  border: 1px solid color-mix(in srgb, var(--category-badge-bg) 34%, transparent);
 }
 
 /*鼠标移动到文章图片放大*/

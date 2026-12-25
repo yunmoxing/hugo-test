@@ -4,7 +4,7 @@
     {{ if and $context.Params.categories $isSingleView }}
     <header class="article-category">
         {{ range ($context.GetTerms "categories") }}
-            <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="background-color: {{ .background }}; color: {{ .color }};"{{ end }}>
+            <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="--category-badge-bg: {{ .background }}; --category-badge-color: {{ .color }};"{{ end }}>
                 {{ .LinkTitle }}
             </a>
         {{ end }}
@@ -22,7 +22,7 @@
             {{ if and $context.Params.categories (not $isSingleView) }}
             <div class="article-category article-category--inline">
                 {{ range first 1 ($context.GetTerms "categories") }}
-                    <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="background-color: {{ .background }}; color: {{ .color }};"{{ end }}>
+                    <a href="{{ .RelPermalink }}" {{ with .Params.style }}style="--category-badge-bg: {{ .background }}; --category-badge-color: {{ .color }};"{{ end }}>
                         {{ .LinkTitle }}
                     </a>
                 {{ end }}
