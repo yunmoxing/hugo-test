@@ -407,14 +407,18 @@ body.template-archives .tagCloud .tagCloud-tags .tag-count {
   color: #aaa; /* 深色模式下稍亮一点的浅灰 */
 }
 
-/* 归档页分类卡片左移一点，与内容边界对齐 */
+/* 归档页分类卡片左移一点，与内容边界对齐；悬停放大时允许画出容器 */
 body.template-archives .subsection-list {
-  margin-left: 0;
-  padding-left: 0;
+  margin: -10px -8px -8px;
+  padding: 10px 8px 14px;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 body.template-archives .subsection-list .article-list--tile {
   margin-left: 0;
+  overflow: visible;
 }
 
 /* 归档分类：白底撞色色卡，不使用配图 */
@@ -460,6 +464,7 @@ body.template-archives .subsection-list .article-list--tile article.archive-cate
     filter .32s ease;
 
   &:hover {
+    z-index: 2;
     transform: translateY(-6px) scale(1.015);
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--category-swatch, #8eb4ef) 38%, transparent),

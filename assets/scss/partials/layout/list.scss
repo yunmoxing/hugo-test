@@ -2,6 +2,10 @@
 .subsection-list {
     /* 卡片只在列表内横向滚动，避免撑宽整页。 */
     overflow-x: auto;
+    overflow-y: hidden;
+    /* 给悬停放大和阴影留出空间，避免左右贴边被裁切 */
+    padding: 8px 10px 12px;
+    margin: -8px -10px -4px;
 
     .article-list--tile {
         display: flex;
