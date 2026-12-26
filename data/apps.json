@@ -15,7 +15,7 @@
       "title": "VSCode",
       "info": "代码编辑软件，功能强大，插件丰富，配合Cursor使用更佳。",
       "win": "Win",
-      "macos": "macOS",
+      "macos": "Mac",
       "mianfei": "免费",
       "link": "https://code.visualstudio.com/",
       "hasBackground": true
@@ -25,7 +25,7 @@
       "title": "剪映专业版",
       "info": "剪视频必备，模板功能非常适合我这种小白。",
       "win": "Win",
-      "macos": "macOS",
+      "macos": "Mac",
       "fufei": "付费",
       "link": "https://www.capcut.cn/",
       "hasBackground": true
@@ -35,10 +35,20 @@
       "title": "Localsend",
       "info": "局域网内文件传输工具，速度快，界面简洁，支持多平台。",
       "win": "Win",
-      "macos": "macOS",
+      "macos": "Mac",
       "android": "Android",
       "mianfei": "免费",
       "link": "https://localsend.org/zh-CN",
+      "hasBackground": true
+    },
+    {
+      "image": "/apps/snowshot-icon.png",
+      "title": "Snowshot",
+      "info": "免费开源的截图与录屏工具",
+      "win": "Win",
+      "macos": "Mac",
+      "mianfei": "免费",
+      "link": "https://snowshot.top/zh/index.html",
       "hasBackground": true
     }
   ]

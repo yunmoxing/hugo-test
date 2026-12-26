@@ -25,14 +25,37 @@
 
 {{- range $groups -}}
   {{- $groupClass := "" -}}
-  {{- if eq .title "友链" -}}
+  {{- $isFriends := eq .title "友链" -}}
+  {{- if $isFriends -}}
     {{- $groupClass = " links--friends" -}}
   {{- end -}}
   {{- if .title }}<h2 class="links-group">{{ .title }}</h2>{{ end -}}
   <div class="article-list--compact links{{ $groupClass }}"{{ with .title }} data-group="{{ . }}"{{ end }}>
     {{- range .items -}}
       <article>
-        <a href="{{ .website }}" target="_blank" rel="noopener">
+        {{- if $isFriends -}}
+          <a href="{{ .website }}" target="_blank" rel="noopener">
+            <div class="article-details">
+              <h3 class="article-title">{{- .title -}}</h3>
+              <footer class="article-time">
+                {{ with .description }}
+                  {{ . }}
+                {{ else }}
+                  {{ .website }}
+                {{ end }}
+              </footer>
+            </div>
+            {{ with .image }}
+              {{ $permalink := . }}
+              {{ with ($.Resources.GetMatch (printf "%s" (. | safeURL))) }}
+                {{ $permalink = .RelPermalink }}
+              {{ end }}
+              <div class="article-image">
+                <img src="{{ $permalink }}" loading="lazy">
+              </div>
+            {{ end }}
+          </a>
+        {{- else -}}
           <div class="article-details">
             <h3 class="article-title">{{- .title -}}</h3>
             <footer class="article-time">
@@ -43,19 +66,33 @@
               {{ end }}
             </footer>
           </div>
-          {{ with .image }}
-            {{ $permalink := . }}
-            {{ with ($.Resources.GetMatch (printf "%s" (. | safeURL))) }}
-              {{ $permalink = .RelPermalink }}
-            {{ end }}
-            <div class="article-image">
-              <img src="{{ $permalink }}" loading="lazy">
-            </div>
-          {{ end }}
-        </a>
+          <a class="link-card-arrow" href="{{ .website }}" target="_blank" rel="noopener" aria-label="访问 {{ .title }}">
+            <span class="link-card-arrow__track" aria-hidden="true">
+              <span class="link-card-arrow__icon">
+                <svg viewBox="0 0 46 40" xmlns="http://www.w3.org/2000/svg"><path d="M46 20.038c0-.7-.3-1.5-.8-2.1l-16-17c-1.1-1-3.2-1.4-4.4-.3-1.2 1.1-1.2 3.3 0 4.4l11.3 11.9H3c-1.7 0-3 1.3-3 3s1.3 3 3 3h33.1l-11.3 11.9c-1 1-1.2 3.3 0 4.4 1.2 1.1 3.3.8 4.4-.3l16-17c.5-.5.8-1.1.8-1.9z"></path></svg>
+              </span>
+              <span class="link-card-arrow__icon">
+                <svg viewBox="0 0 46 40" xmlns="http://www.w3.org/2000/svg"><path d="M46 20.038c0-.7-.3-1.5-.8-2.1l-16-17c-1.1-1-3.2-1.4-4.4-.3-1.2 1.1-1.2 3.3 0 4.4l11.3 11.9H3c-1.7 0-3 1.3-3 3s1.3 3 3 3h33.1l-11.3 11.9c-1 1-1.2 3.3 0 4.4 1.2 1.1 3.3.8 4.4-.3l16-17c.5-.5.8-1.1.8-1.9z"></path></svg>
+              </span>
+            </span>
+          </a>
+        {{- end -}}
       </article>
     {{- end -}}
   </div>
 {{- end -}}
+
+<script>
+  (function () {
+    function resetLinkCardFocus() {
+      var active = document.activeElement;
+      if (active && active.closest && active.closest('.article-list--compact.links')) {
+        active.blur();
+      }
+    }
+    window.addEventListener('pageshow', resetLinkCardFocus);
+    window.addEventListener('focus', resetLinkCardFocus);
+  })();
+</script>
 
 

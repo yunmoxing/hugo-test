@@ -220,9 +220,9 @@
 <!-- 模块：页面粒子背景（particles.js）容器与加载 -->
 <div id="particles-js"></div>
 
-<script src="{{ (resources.Get "background/particles.min.js").Permalink }}"></script>
+<script src="{{ (resources.Get "background/particles.min.js").RelPermalink }}"></script>
 <script>
-  particlesJS.load('particles-js', '{{ (resources.Get "background/particlesjs-config.json").Permalink }}', function() {
+  particlesJS.load('particles-js', '{{ (resources.Get "background/particlesjs-config.json").RelPermalink }}', function() {
     console.log('particles.js loaded - callback');
   });
 </script>
@@ -239,63 +239,101 @@
   }
 </style>
 
-<!-- layouts/partials/footer/custom.html -->
-<!-- 模块：页面加载进度条（NProgress） -->
-<script
-    src="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/js/nprogress.min.js"
-    integrity="sha384-bHDlAEUFxsRI7JfULv3DTpL2IXbbgn4JHQJibgo5iiXSK6Iu8muwqHANhun74Cqg"
-    crossorigin="anonymous"
-></script>
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/zhixuan2333/gh-blog@v0.1.0/css/nprogress.css"
-    integrity="sha384-KJyhr2syt5+4M9Pz5dipCvTrtvOmLk/olWVdfhAp858UCa64Ia5GFpTN7+G4BWpE"
-    crossorigin="anonymous"
-/>
+<!-- 模块：页面加载进度条（蓝色渐变，内置轻量实现） -->
 <style>
-    /* 加载进度条：蓝色渐变条 + 轻微浮起阴影（无轨道） */
-    #nprogress .bar {
-        height: 3px !important;
-        background: linear-gradient(
-            to right,
-            #e0f4fc 0%,
-            #7dd3fc 35%,
-            #0ea5e9 65%,
-            #0369a1 100%
-        ) !important;
-        box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35);
-    }
-    #nprogress .peg {
-        box-shadow: 0 0 10px #0ea5e9, 0 0 5px #0ea5e9 !important;
-    }
+  #page-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 10001;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  #page-progress.is-active {
+    opacity: 1;
+  }
+
+  #page-progress.is-done {
+    opacity: 0;
+    transition: opacity 0.3s ease 0.1s;
+  }
+
+  #page-progress .bar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      #e0f4fc 0%,
+      #7dd3fc 35%,
+      #0ea5e9 65%,
+      #0369a1 100%
+    );
+    box-shadow: 0 2px 8px rgba(3, 105, 161, 0.35), 0 0 10px #0ea5e9;
+    transition: width 0.2s ease;
+  }
 </style>
+<div id="page-progress" aria-hidden="true"><div class="bar"></div></div>
 <script>
-    NProgress.start();
-    document.addEventListener("readystatechange", () => {
-        if (document.readyState === "interactive") NProgress.inc(0.8);
-        if (document.readyState === "complete") NProgress.done();
-    });
+(function () {
+  var el = document.getElementById('page-progress');
+  if (!el) return;
+  var bar = el.querySelector('.bar');
+  var progress = 0;
+  var timer = null;
+  var finished = false;
+
+  function setProgress(value) {
+    progress = value;
+    bar.style.width = (value * 100) + '%';
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearInterval(timer);
+    setProgress(1);
+    el.classList.add('is-done');
+    setTimeout(function () {
+      el.style.display = 'none';
+    }, 500);
+  }
+
+  el.classList.add('is-active');
+  setProgress(0.08);
+  timer = setInterval(function () {
+    if (finished || progress >= 0.9) return;
+    setProgress(Math.min(progress + (0.9 - progress) * 0.12, 0.9));
+  }, 180);
+
+  document.addEventListener('readystatechange', function () {
+    if (document.readyState === 'interactive') {
+      setProgress(Math.max(progress, 0.72));
+    } else if (document.readyState === 'complete') {
+      finish();
+    }
+  });
+
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish, { once: true });
+})();
 </script>
 
-<!-- layouts/partials/footer/custom.html -->
-<!-- 模块：彩带背景（Ribbon） -->
-<!-- 已注释：博客彩虹/彩带背景
-<script type="text/javascript"
-    src="https://cdn.bootcdn.net/ajax/libs/ribbon.js/1.0.2/ribbon.min.js"
-    size="300"
-    alpha="0.6"
-    zIndex="-1"
-></script>
--->
-
-<!-- 模块：图片灯箱（Fancybox，可通过 .Page.Site.Params.fancybox 控制） -->
-{{if .Page.Site.Params.fancybox }}
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
+<!-- 模块：图片灯箱（Fancybox，仅含 fancybox 图片的页面加载） -->
+{{- $needsFancybox := false -}}
+{{- if and .IsPage .Content -}}
+    {{- if strings.Contains .Content "data-fancybox" -}}{{ $needsFancybox = true }}{{- end -}}
+{{- end -}}
+{{ if and .Page.Site.Params.fancybox $needsFancybox }}
+<script defer src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
-<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 {{ end }}
 
-<!-- 模块：鼠标点击特效（Mouse） -->
+<!-- 模块：鼠标点击特效（Mouse）—— 已注释，关闭点击彩带效果
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
 <script>
     function confetti() {
@@ -307,6 +345,7 @@
     }
     document.addEventListener('click', confetti);
 </script>
+-->
 
 <!-- 【custom.html】 -->
 <!-- 模块：底部固定音乐播放器（APlayer），含播放状态本地持久化 -->
@@ -338,8 +377,7 @@
         '像鱼 - 王贰浪',
         '成都 - 赵雷',
         '群青 - YOASOBI',
-        '失眠飞行 - 接个吻，开一枪'// 注释掉可能有版权问题的歌曲
-
+        '失眠飞行 - 接个吻，开一枪'
     ];
     let audios = [];
     songs.forEach(item => {
@@ -347,7 +385,7 @@
         const songInfo = item.split(' - ');
         const songName = songInfo[0] || item;
         const artist = songInfo[1] || '未知艺术家';
-        
+
         audios.push({
             name: songName,
             artist: artist,
@@ -356,12 +394,12 @@
             lrc: staticDir + item + '/lyric.lrc'
         });
     });
-    
+
     // 初始化音乐播放器
     const ap = new APlayer({
         container: document.getElementById('aplayer'),
         fixed: true,
-        preload: 'metadata',
+        preload: 'none',
         lrcType: 3,
         audio: audios
     });
@@ -774,16 +812,18 @@
 </style>
 <script>
     (function() {
-        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.4";
+        // 引擎脚本/样式走 widget 仓库 CDN，模型贴图保留在博客本地
+        const engineCdn = "https://cdn.jsdelivr.net/gh/yunmoxing/yan_live2d-widget-v3@v1.0.5";
+        const live2dBase = '{{ "live2d/" | relURL }}';
 
         const config = {
             path: {
                 homePath: "/",
-                modelPath: "/live2d/Resources/",
+                modelPath: live2dBase + "Resources/",
                 cssPath: engineCdn + "/waifu.css",
                 tipsJsonPath: engineCdn + "/waifu-tips.json",
-                tipsJsPath: "/live2d/waifu-tips.js",
-                live2dCorePath: engineCdn + "/Core/live2dcubismcore.js",
+                tipsJsPath: engineCdn + "/waifu-tips.js",
+                live2dCorePath: engineCdn + "/Core/live2dcubismcore.min.js",
                 live2dSdkPath: engineCdn + "/live2d-sdk.js"
             },
             tools: ["hitokoto", "asteroids", "express", "photo", "info", "quit"],
@@ -818,7 +858,55 @@
             });
         }
 
+        // 魔女.moc3 约 10.8MB：现代浏览器用 gzip 版本（约 7MB）+ 流式解压，减小传输体积
+        const supportsGzipStream = typeof DecompressionStream === "function";
+        if (supportsGzipStream) {
+            const originalFetch = window.fetch.bind(window);
+            window.fetch = function(input, init) {
+                const url = typeof input === "string" ? input : (input && input.url) || "";
+                if (url.endsWith(".moc3")) {
+                    return originalFetch(url + ".gz", init).then(function(response) {
+                        if (!response.ok || !response.body) {
+                            return originalFetch(input, init);
+                        }
+                        const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+                        return new Response(stream, {
+                            status: 200,
+                            headers: { "Content-Type": "application/octet-stream" }
+                        });
+                    }).catch(function() {
+                        return originalFetch(input, init);
+                    });
+                }
+                return originalFetch(input, init);
+            };
+        }
+
+        // 提前并行预加载模型关键文件，缩短 model_list -> model3 -> moc3 -> 贴图 的串行等待
+        function preloadModelAssets() {
+            const modelHome = config.path.modelPath + "model/魔女/";
+            const mocUrl = modelHome + "魔女.moc3" + (supportsGzipStream ? ".gz" : "");
+            [
+                { href: config.path.modelPath + "model_list.json", as: "fetch" },
+                { href: modelHome + "魔女.model3.json", as: "fetch" },
+                { href: mocUrl, as: "fetch" },
+                { href: modelHome + "魔女.8192/texture_00.webp", as: "image" },
+                { href: modelHome + "魔女.8192/texture_01.webp", as: "image" }
+            ].forEach(function(item) {
+                const link = document.createElement("link");
+                link.rel = "preload";
+                link.as = item.as;
+                link.href = item.href;
+                if (item.as === "fetch" || item.as === "image") {
+                    link.crossOrigin = "anonymous";
+                }
+                document.head.appendChild(link);
+            });
+        }
+
         if (screen.width >= 768) {
+            preloadModelAssets();
+
             Promise.all([
                 loadExternalResource(config.path.cssPath, "css"),
                 loadExternalResource(config.path.live2dCorePath, "js"),

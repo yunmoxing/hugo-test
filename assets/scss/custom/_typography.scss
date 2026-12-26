@@ -2,9 +2,9 @@
 @import "wenkai-faces";
 
 :root {
-  --base-font-family: "LXGW WenKai", "WenKai Han", "KaiTi", "STKaiti", var(--sys-font-family, system-ui), sans-serif;
+  --base-font-family: "LXGW WenKai", "KaiTi", "STKaiti", var(--sys-font-family, system-ui), sans-serif;
   --article-font-family: var(--base-font-family);
-  --code-font-family: "LXGW WenKai Mono", "Cascadia Mono", Consolas, "LXGW WenKai", "WenKai Han", monospace;
+  --code-font-family: "LXGW WenKai Mono", "Cascadia Mono", Consolas, "LXGW WenKai", monospace;
   --article-font-size: 1.7rem;
   --article-line-height: 1.8;
   --code-block-size: 1.6rem;

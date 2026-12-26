@@ -35,14 +35,22 @@
         {{ if $terms }}
         <h2 class="section-title">{{ T "widget.categoriesCloud.title" }}</h2>
         <div class="subsection-list">
+            {{ partial "archive-category-index-defs.html" . }}
             <div class="article-list--tile">
                 {{ $swatches := slice "#ef8b93" "#efc07a" "#8eb4ef" "#7dcea6" "#b6a4f4" "#83d9dc" }}
                 {{ range $index, $term := $terms }}
                     {{ $palette := index $swatches (mod $index (len $swatches)) }}
                     {{ with $term.Params.style.background }}{{ $palette = . }}{{ end }}
+                    {{ $indexText := printf "%02d" (add $index 1) }}
                     <article class="archive-category-swatch" style="--category-swatch: {{ $palette }};">
                         <a href="{{ $term.RelPermalink }}">
-                            <span class="archive-category-swatch__index" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</span>
+                            <span class="archive-category-swatch__index" aria-hidden="true">
+                                <svg viewBox="0 0 {{ sub (mul (len $indexText) 560) 40 }} 760" focusable="false">
+                                    {{- range $pos := seq 0 (sub (len $indexText) 1) }}
+                                    <use href="#archive-index-{{ substr $indexText $pos 1 }}" x="{{ mul $pos 560 }}"></use>
+                                    {{- end }}
+                                </svg>
+                            </span>
                             <div class="archive-category-swatch__body">
                                 <h2 class="article-title">{{ $term.Title }}</h2>
                                 {{ with $term.Description }}

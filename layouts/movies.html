@@ -28,49 +28,7 @@
     {{ range $year, $movies := $moviesData }}
         <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="movies">
             {{ range $movies }}
-                {{ $review := or .personal_review .review }}
-                {{ if .link }}
-                    <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="movie-card-link">
-                {{ end }}
-                <div class="movie-card movie-flip-card{{ if .link }} clickable{{ end }}"{{ if not .link }} tabindex="0" role="button" aria-label="查看 {{ .title }} 的个人影评"{{ end }}>
-                    <div class="movie-card-inner">
-                        <div class="movie-card-face movie-card-front">
-                            <div class="movie-poster">
-                                {{ if .cover }}
-                                    <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy">
-                                {{ else }}
-                                    <div class="no-poster">No Poster Available</div>
-                                {{ end }}
-                            </div>
-                            <div class="movie-info">
-                                <h3 class="movie-title">{{ .title }} <span class="movie-year">{{ .year }}</span></h3>
-                                <div class="movie-meta">
-                                    {{ if or .rating .rating_display }}
-                                        <span class="rating">媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
-                                    {{ end }}
-                                    {{ if or .personal_rating .personal_rating_display }}
-                                        <span class="rating">个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
-                                    {{ end }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="movie-card-face movie-card-back">
-                            <p class="movie-review-text{{ if not $review }} is-placeholder{{ end }}">{{ with $review }}{{ . }}{{ else }}暂无个人影评{{ end }}</p>
-                            <div class="movie-review-meta">
-                                <span>{{ .year }}</span>
-                                {{ if or .personal_rating .personal_rating_display }}
-                                    <span>个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
-                                {{ end }}
-                                {{ if or .rating .rating_display }}
-                                    <span>媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
-                                {{ end }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {{ if .link }}
-                    </a>
-                {{ end }}
+                {{ partial "media/card.html" (dict "item" . "kind" "movie") }}
             {{ end }}
         </div>
     {{ end }}
@@ -89,49 +47,7 @@
     {{ range $year, $shows := $tvData }}
         <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="tv">
             {{ range $shows }}
-                {{ $review := or .personal_review .review }}
-                {{ if .link }}
-                    <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="movie-card-link">
-                {{ end }}
-                <div class="movie-card movie-flip-card{{ if .link }} clickable{{ end }}"{{ if not .link }} tabindex="0" role="button" aria-label="查看 {{ .title }} 的个人影评"{{ end }}>
-                    <div class="movie-card-inner">
-                        <div class="movie-card-face movie-card-front">
-                            <div class="movie-poster">
-                                {{ if .cover }}
-                                    <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy">
-                                {{ else }}
-                                    <div class="no-poster">No Poster Available</div>
-                                {{ end }}
-                            </div>
-                            <div class="movie-info">
-                                <h3 class="movie-title">{{ .title }} <span class="movie-year">{{ .year }}</span></h3>
-                                <div class="movie-meta">
-                                    {{ if or .rating .rating_display }}
-                                        <span class="rating">媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
-                                    {{ end }}
-                                    {{ if or .personal_rating .personal_rating_display }}
-                                        <span class="rating">个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
-                                    {{ end }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="movie-card-face movie-card-back">
-                            <p class="movie-review-text{{ if not $review }} is-placeholder{{ end }}">{{ with $review }}{{ . }}{{ else }}暂无个人影评{{ end }}</p>
-                            <div class="movie-review-meta">
-                                <span>{{ .year }}</span>
-                                {{ if or .personal_rating .personal_rating_display }}
-                                    <span>个人⭐ {{ if .personal_rating_display }}{{ .personal_rating_display }}{{ else }}{{ printf "%.1f" .personal_rating }}{{ end }}</span>
-                                {{ end }}
-                                {{ if or .rating .rating_display }}
-                                    <span>媒体⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
-                                {{ end }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {{ if .link }}
-                    </a>
-                {{ end }}
+                {{ partial "media/card.html" (dict "item" . "kind" "tv") }}
             {{ end }}
         </div>
     {{ end }}
@@ -149,23 +65,7 @@
     {{ range $year, $books := $booksData }}
         <div class="movies-grid{{ if eq $year $latestYear }} active{{ end }}" data-year="{{ $year }}" data-type="books">
             {{ range $books }}
-                <div class="movie-card">
-                    <div class="movie-poster">
-                        {{ if .cover }}
-                            <img src="{{ .cover }}" alt="{{ .title }}" loading="lazy">
-                        {{ else }}
-                            <div class="no-poster">No Cover Available</div>
-                        {{ end }}
-                    </div>
-                    <div class="movie-info">
-                        <h3 class="movie-title">{{ .title }} <span class="movie-year">{{ .year }}</span></h3>
-                        <div class="movie-meta">
-                            {{ if or .rating .rating_display }}
-                                <span class="rating">⭐ {{ if .rating_display }}{{ .rating_display }}{{ else }}{{ printf "%.1f" .rating }}{{ end }}</span>
-                            {{ end }}
-                        </div>
-                    </div>
-                </div>
+                {{ partial "media/card.html" (dict "item" . "kind" "book") }}
             {{ end }}
         </div>
     {{ end }}
@@ -178,41 +78,96 @@
         }
 
         .year-buttons {
+            display: inline-flex;
+            width: fit-content;
+            max-width: 100%;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem;
             margin: 0rem 0;
-            text-align: left;
+            background: #ffffff;
+            border: 1px solid #e3e8ee;
+            border-radius: 999px;
+            box-shadow:
+                0 1px 1px rgba(14, 17, 22, 0.04),
+                0 20px 40px -24px rgba(14, 17, 22, 0.18);
         }
 
         .year-btn {
-            padding: 0.7rem 1.5rem;
-            margin: 0 0rem;
-            border: 2px solid var(--card-background);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 3.8rem;
+            padding: 0 1.7rem;
+            margin: 0;
+            border: none;
             background: transparent;
-            color: var(--card-text-color-secondary);
-            border-radius: 4px;
+            color: #5b6472;
+            border-radius: 999px;
             cursor: pointer;
-            transition: all 0.2s;
+            font-family: inherit;
             font-size: 1.6rem;
             font-weight: 500;
-            opacity: 0.7;
+            line-height: 1;
+            white-space: nowrap;
+            transition:
+                background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .year-btn:hover {
-            opacity: 0.9;
-            border-color: var(--accent-color);
+            color: #0e1116;
+        }
+
+        .year-btn:focus-visible {
+            outline: 3px solid rgba(135, 206, 235, 0.45);
+            outline-offset: 2px;
         }
 
         .year-btn.active {
-            background: var(--accent-color);
-            color: var(--accent-color-text);
-            border-color: var(--accent-color);
-            opacity: 1;
+            background: #87CEEB;
+            color: #0e1116;
+            box-shadow:
+                0 1px 1px rgba(14, 17, 22, 0.06),
+                0 8px 18px -10px rgba(84, 170, 205, 0.65);
         }
 
-         
-        [data-scheme="light"] .year-btn.active {
+        [data-scheme="dark"] .year-buttons {
+            background: #2f343c;
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 1px 1px rgba(0, 0, 0, 0.25),
+                0 20px 40px -24px rgba(0, 0, 0, 0.65);
+        }
+
+        [data-scheme="dark"] .year-btn {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        [data-scheme="dark"] .year-btn:hover {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        [data-scheme="dark"] .year-btn.active {
             background: #87CEEB;
-            color: #4f5050;
-            border-color: #87CEEB;
+            color: #0e1116;
+            box-shadow:
+                0 1px 1px rgba(0, 0, 0, 0.25),
+                0 8px 18px -10px rgba(135, 206, 235, 0.55);
+        }
+
+        @media (max-width: 480px) {
+            .year-buttons {
+                gap: 0.2rem;
+                padding: 0.4rem;
+            }
+
+            .year-btn {
+                height: 3.4rem;
+                padding: 0 1.1rem;
+                font-size: 1.4rem;
+            }
         }
 
         .movies-grid {
@@ -233,10 +188,11 @@
             display: grid;
         }
         
-        .movie-card-link {
+        .movie-poster-link {
             text-decoration: none;
             color: inherit;
             display: block;
+            cursor: pointer;
         }
 
         .movie-card {
@@ -265,8 +221,6 @@
             transform-style: preserve-3d;
         }
 
-        .movie-flip-card:hover .movie-card-inner,
-        .movie-flip-card:focus-within .movie-card-inner,
         .movie-flip-card.is-flipped .movie-card-inner {
             transform: rotateY(180deg);
         }
@@ -293,11 +247,21 @@
             position: absolute;
             inset: 0;
             justify-content: flex-start;
+            align-items: center;
             gap: 0.8rem;
             padding: 1.2rem 1.1rem;
             background: #f8fbf6;
             color: var(--card-text-color-main);
             transform: rotateY(180deg);
+            pointer-events: none;
+        }
+
+        .movie-flip-card.is-flipped .movie-card-back {
+            pointer-events: auto;
+        }
+
+        .movie-flip-card.is-flipped .movie-card-front {
+            pointer-events: none;
         }
 
         .movie-card:hover {
@@ -306,11 +270,15 @@
         }
 
         .movie-card.clickable {
-            cursor: pointer;
+            cursor: default;
         }
 
         .movie-card.clickable:hover {
             transform: translateY(-2px);
+        }
+
+        .movie-flip-card .movie-info {
+            cursor: pointer;
         }
 
         .movie-flip-card:hover {
@@ -363,6 +331,18 @@
             align-items: center;
             gap: 0.8rem;
         }
+
+        .movie-title-text {
+            display: -webkit-box;
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            overflow-wrap: anywhere;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+        }
         
         .movie-year {
             font-size: 1.2rem;
@@ -393,24 +373,26 @@
             flex: 1 1 auto;
             min-height: 0;
             width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.38rem;
             line-height: 1.6;
             color: var(--card-text-color-secondary);
-            text-align: left;
+            text-align: center;
             overflow: hidden;
         }
 
         .movie-review-text.is-placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
             text-align: center;
         }
 
         .movie-review-meta {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 0.55rem;
+            width: 100%;
         }
 
         .movie-review-meta span {
@@ -484,38 +466,55 @@
                 });
             });
 
-            if (!supportsHover && flipCards.length > 0) {
-                const resetFlippedCards = function(exceptCard) {
-                    flipCards.forEach(card => {
-                        if (card !== exceptCard) {
+            const resetFlippedCards = function(exceptCard) {
+                flipCards.forEach(card => {
+                    if (card !== exceptCard) {
+                        card.classList.remove('is-flipped');
+                    }
+                });
+            };
+
+            flipCards.forEach(card => {
+                const info = card.querySelector('.movie-info');
+                const back = card.querySelector('.movie-card-back');
+
+                if (supportsHover) {
+                    info.addEventListener('mouseenter', function() {
+                        card.classList.add('is-flipped');
+                    });
+                    card.addEventListener('mouseleave', function() {
+                        card.classList.remove('is-flipped');
+                    });
+                    info.addEventListener('focus', function() {
+                        card.classList.add('is-flipped');
+                    });
+                    info.addEventListener('blur', function() {
+                        if (!card.matches(':hover')) {
                             card.classList.remove('is-flipped');
                         }
                     });
+                    return;
+                }
+
+                const toggleFlip = function(event) {
+                    event.preventDefault();
+                    const flipped = card.classList.contains('is-flipped');
+                    resetFlippedCards(card);
+                    card.classList.toggle('is-flipped', !flipped);
                 };
 
-                flipCards.forEach(card => {
-                    const link = card.closest('.movie-card-link');
-                    const handleFlip = function(event) {
-                        if (!card.classList.contains('is-flipped')) {
-                            event.preventDefault();
-                            resetFlippedCards(card);
-                            card.classList.add('is-flipped');
-                            return;
-                        }
-
-                        if (!link) {
-                            event.preventDefault();
-                            card.classList.remove('is-flipped');
-                        }
-                    };
-
-                    if (link) {
-                        link.addEventListener('click', handleFlip);
-                    } else {
-                        card.addEventListener('click', handleFlip);
+                info.addEventListener('click', toggleFlip);
+                info.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        toggleFlip(event);
                     }
                 });
+                back.addEventListener('click', function() {
+                    card.classList.remove('is-flipped');
+                });
+            });
 
+            if (!supportsHover && flipCards.length > 0) {
                 document.addEventListener('click', function(event) {
                     if (!event.target.closest('.movie-flip-card')) {
                         resetFlippedCards();

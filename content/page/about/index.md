@@ -50,7 +50,7 @@ image: /img/title-img/About-title.jpg
 {{< timeline date="2024-01-22" title="落雪" description="堆了个雪人，下雪，真好" tags="日常" url="/img/xueren.png" >}}<br/>
   
 
-{{< timeline date="2023-11-20" title="分手" description="第一次分手" tags="纪念日" url="/img/luoxue.png" >}}
+{{< timeline date="2023-11-20" title="分手" description="第一次分手" tags="纪念日" url="/img/luoxue.jpg" >}}
 {{< timeline date="2023-10-20" title="恋爱" description="第一次恋爱" tags="纪念日" >}}
 {{< timeline date="2023-09-01" title="入学" description="开始了我的大学生活" tags="纪念日" >}}
 

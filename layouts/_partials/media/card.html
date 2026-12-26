@@ -1,0 +1,103 @@
+{{- $item := .item -}}
+{{- $kind := .kind | default "movie" -}}
+{{- $reviewLabel := "个人影评" -}}
+{{- $ratingLabel := "媒体⭐" -}}
+{{- if eq $kind "tv" -}}
+    {{- $reviewLabel = "个人剧评" -}}
+{{- else if eq $kind "book" -}}
+    {{- $reviewLabel = "个人书评" -}}
+    {{- $ratingLabel = "⭐" -}}
+{{- end -}}
+{{- $review := "" -}}
+{{- with $item.personal_review -}}
+    {{- $review = strings.TrimSpace . -}}
+{{- end -}}
+{{- if not $review -}}
+    {{- with $item.review -}}
+        {{- $review = strings.TrimSpace . -}}
+    {{- end -}}
+{{- end -}}
+{{- $canFlip := ne $review "" -}}
+{{- $link := "" -}}
+{{- with $item.link -}}
+    {{- $link = strings.TrimSpace (printf "%v" .) -}}
+{{- end -}}
+{{- $mediaRating := partial "media/rating.html" (dict "display" $item.rating_display "value" $item.rating) -}}
+{{- $personalRating := partial "media/rating.html" (dict "display" $item.personal_rating_display "value" $item.personal_rating) -}}
+{{- if $canFlip -}}
+<div class="movie-card movie-flip-card{{ if $link }} clickable{{ end }}">
+    <div class="movie-card-inner">
+        <div class="movie-card-face movie-card-front">
+            {{ if $link }}
+                <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="movie-poster-link" aria-label="打开 {{ $item.title }} 的链接">
+            {{ end }}
+            <div class="movie-poster">
+                {{ if $item.cover }}
+                    <img src="{{ $item.cover }}" alt="{{ $item.title }}" loading="lazy">
+                {{ else }}
+                    <div class="no-poster">{{ if eq $kind "book" }}No Cover Available{{ else }}No Poster Available{{ end }}</div>
+                {{ end }}
+            </div>
+            {{ if $link }}
+                </a>
+            {{ end }}
+            <div class="movie-info" tabindex="0" role="button" aria-label="查看 {{ $item.title }} 的{{ $reviewLabel }}">
+                <h3 class="movie-title">
+                    <span class="movie-title-text" title="{{ $item.title }}">{{ $item.title }}</span>
+                    <span class="movie-year">{{ $item.year }}</span>
+                </h3>
+                <div class="movie-meta">
+                    {{ if $mediaRating }}
+                        <span class="rating">{{ $ratingLabel }} {{ $mediaRating }}</span>
+                    {{ end }}
+                    {{ if $personalRating }}
+                        <span class="rating">个人⭐ {{ $personalRating }}</span>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+        <div class="movie-card-face movie-card-back">
+            <p class="movie-review-text">{{ $review }}</p>
+            <div class="movie-review-meta">
+                <span>{{ $item.year }}</span>
+                {{ if $personalRating }}
+                    <span>个人⭐ {{ $personalRating }}</span>
+                {{ end }}
+                {{ if $mediaRating }}
+                    <span>{{ $ratingLabel }} {{ $mediaRating }}</span>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+</div>
+{{- else -}}
+<div class="movie-card{{ if $link }} clickable{{ end }}">
+    {{ if $link }}
+        <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="movie-poster-link" aria-label="打开 {{ $item.title }} 的链接">
+    {{ end }}
+    <div class="movie-poster">
+        {{ if $item.cover }}
+            <img src="{{ $item.cover }}" alt="{{ $item.title }}" loading="lazy">
+        {{ else }}
+            <div class="no-poster">{{ if eq $kind "book" }}No Cover Available{{ else }}No Poster Available{{ end }}</div>
+        {{ end }}
+    </div>
+    {{ if $link }}
+        </a>
+    {{ end }}
+    <div class="movie-info">
+        <h3 class="movie-title">
+            <span class="movie-title-text" title="{{ $item.title }}">{{ $item.title }}</span>
+            <span class="movie-year">{{ $item.year }}</span>
+        </h3>
+        <div class="movie-meta">
+            {{ if $mediaRating }}
+                <span class="rating">{{ $ratingLabel }} {{ $mediaRating }}</span>
+            {{ end }}
+            {{ if $personalRating }}
+                <span class="rating">个人⭐ {{ $personalRating }}</span>
+            {{ end }}
+        </div>
+    </div>
+</div>
+{{- end -}}

@@ -1,0 +1,14 @@
+{{- $display := .display -}}
+{{- $value := .value -}}
+{{- if ne $display nil -}}
+    {{- $kind := printf "%T" $display -}}
+    {{- if or (eq $kind "float64") (eq $kind "float32") (eq $kind "int") (eq $kind "int64") (eq $kind "int32") -}}
+        {{- printf "%.1f" $display -}}
+    {{- else if $display -}}
+        {{- $display -}}
+    {{- else if $value -}}
+        {{- printf "%.1f" $value -}}
+    {{- end -}}
+{{- else if $value -}}
+    {{- printf "%.1f" $value -}}
+{{- end -}}

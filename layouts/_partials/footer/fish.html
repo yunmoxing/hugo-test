@@ -21,40 +21,48 @@
 }
 </style>
 
-<!-- 3. 动态加载 fish.js 并初始化 -->
+<!-- 3. 滚动到底部时才按需加载 fish.js -->
 <script>
-window.initFlyingFish = function () {
-    const container = document.getElementById('jsi-flying-fish-container');
+(function () {
+    var container = document.getElementById('jsi-flying-fish-container');
     if (!container) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    /* 清空旧画布 */
-    const oldCanvas = container.querySelector('canvas');
-    if (oldCanvas) oldCanvas.remove();
+    var loading = false;
+    var loaded = false;
 
-    /* 动态加载 fish.js */
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
-    script.onload = function () {
-        if (typeof RENDERER !== 'undefined') RENDERER.init();
-    };
-    document.head.appendChild(script);
-
-    /* 滚动到底部才显示 */
-    function checkBottom() {
-        const doc = document.documentElement;
-        const isBottom = (window.innerHeight + Math.ceil(window.pageYOffset))
-                         >= (doc.scrollHeight - 10);
-        document.body.classList.toggle('show-fish', isBottom);
+    function loadFish() {
+        if (loading || loaded) return;
+        loading = true;
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/gh/yunmoxing/yan_js@main/fish.js';
+        script.onload = function () {
+            loaded = true;
+            if (typeof RENDERER !== 'undefined') RENDERER.init();
+        };
+        script.onerror = function () {
+            loading = false;
+        };
+        document.head.appendChild(script);
     }
 
-    /* 绑定滚动 */
-    window.addEventListener('scroll', checkBottom);
-    checkBottom(); // 首次检查
-};
+    function checkBottom() {
+        var doc = document.documentElement;
+        var isBottom = (window.innerHeight + Math.ceil(window.pageYOffset)) >= (doc.scrollHeight - 10);
+        document.body.classList.toggle('show-fish', isBottom);
+        if (isBottom) loadFish();
+    }
 
-/* 第一次加载 */
-document.addEventListener('DOMContentLoaded', initFlyingFish);
+    function init() {
+        window.addEventListener('scroll', checkBottom, { passive: true });
+        window.addEventListener('resize', checkBottom, { passive: true });
+        checkBottom();
+    }
 
-/* PJAX 完成后重新加载 */
-document.addEventListener('pjax:complete', initFlyingFish);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
 </script>

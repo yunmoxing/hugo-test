@@ -11,8 +11,8 @@
                     {{- $Srcset := "" -}}
 
                     {{- if (default true .Page.Site.Params.imageProcessing.cover.enabled) -}}
-                        {{- $thumbnail := $image.resource.Resize "800x" -}}
-                        {{- $thumbnailRetina := $image.resource.Resize "1600x" -}}
+                        {{- $thumbnail := $image.resource.Resize "800x q72" -}}
+                        {{- $thumbnailRetina := $image.resource.Resize "1600x q62" -}}
                         {{- $Srcset = printf "%s 800w, %s 1600w" $thumbnail.RelPermalink $thumbnailRetina.RelPermalink -}}
                         {{- $Permalink = $thumbnail.RelPermalink -}}
                         {{- $Width = $thumbnail.Width -}}
@@ -20,10 +20,11 @@
                     {{- end -}}
 
                     <img src="{{ $Permalink }}"
-                        {{ with $Srcset }}srcset="{{ . }}"{{ end }}
+                        {{ with $Srcset }}srcset="{{ . }}" sizes="(max-width: 768px) 100vw, 800px"{{ end }}
                         width="{{ $Width }}"
                         height="{{ $Height }}"
-                        loading="lazy"
+                        fetchpriority="high"
+                        decoding="async"
                         alt="Featured image of post {{ .Title }}" />
                 {{ else }}
                     <img src="{{ $image.permalink }}" loading="lazy" alt="Featured image of post {{ .Title }}" />

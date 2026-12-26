@@ -1,10 +1,25 @@
 2026:
+  - title: 今天是太阳雨
+    cover: /img/shows/2026/jintianshitaiyangyu.jpg
+    year: 2026
+    rating_display: 7.9
+    personal_rating: 8.0
+    link: https://www.themoviedb.org/tv/307853
+    personal_review: 确实挺有新意的，女主独立而不附庸，中间情感拉扯快进了，其他还好
+  - title: 耀眼
+    cover: /img/shows/2026/yaoyan.jpg
+    year: 2026
+    rating_display: 5.9
+    personal_rating: 7.5
+    link: https://www.themoviedb.org/tv/287641-dazzling
+    personal_review: 前面看的确实难受，大小姐脾气太浓了，评分低该的。不过后面好多了，也是我看到的第一部最后才吻上的小甜剧，而且地名扎扎亭挺有趣的
   - title: 年少有为
     cover: /img/shows/2026/nianshaoyouwei.jpg
     year: 2026
-    rating_display: 暂无评分
+    rating_display: 7.0
     personal_rating: 8.0
     link: https://www.themoviedb.org/tv/278882
+    personal_review: 感觉还行，或许是00后都有一颗整顿职场的心吧，自认为这剧有共鸣感，大众评分感觉略低了
   - title: 铁拳教育
     cover: /img/shows/2026/tiequanjiaoyu.jpg
     year: 2026
